@@ -1,0 +1,25 @@
+▶ Sample runtime: isolated PostgreSQL, HTTP, exact Run links and explicit authority
+  ✔ HTTP register persists immutable aggregate, zero value, idempotency and exact readback (52.787875ms)
+  ✔ invalid graph, duplicate identity, typed value and unresolved reference persist nothing (7.106417ms)
+  ✔ viewer/admin/cross-org cannot register or revise; exact grant required; spoof headers ignored (9.691958ms)
+  ✔ authorized Plan selection and delete/reinsert writer preserve exact Revision and history (102.583541ms)
+  ✔ Plan reference replacement clears stale registered revision instead of remapping it (139.90425ms)
+  ✔ append Revision preserves old snapshot and stale expected-latest conflicts (19.817292ms)
+  ✔ actual Run copy through Preview/Create pins selected r1 after newer r2 exists (113.263833ms)
+  ✔ clear/remove/re-add stable key never resurrects prior selection; history truth is explicit (169.028292ms)
+  ✔ revoked READ hides selected revision, denies resave/copy; explicit clear is allowed (195.672125ms)
+  ✔ execution evidence freezes selected revision and rejects Plan mutation atomically (83.221166ms)
+  ✔ Run Sample read locks grant policy before snapshot; concurrent revoke waits and next command redacts (117.848417ms)
+  ✔ trusted backend role template serves HTTP without Sample table ownership (29.515458ms)
+  ✔ client role cannot bypass trusted server using direct DML/function/GUC actor spoof (18.46775ms)
+  ✔ WP03: R1 → R2 and selected old R1 → R3 retain exact origin, optional reason and old Run usage (84.457042ms)
+✔ Sample runtime: isolated PostgreSQL, HTTP, exact Run links and explicit authority (3076.1685ms)
+ℹ 18.7 (Postgres.app)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3308.923916

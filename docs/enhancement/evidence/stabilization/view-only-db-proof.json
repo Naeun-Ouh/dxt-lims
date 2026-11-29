@@ -1,0 +1,956 @@
+{
+  "scope": "AGENT view-only focus/scroll/transient draft edits; before later explicit Sample/Actual/judgment writes",
+  "before": {
+    "label": "AGENT READ-ONLY OBSERVATION",
+    "humanAcceptance": "NOT RUN",
+    "name": "before-focus",
+    "recordedAt": "2026-11-29T09:54:10.487Z",
+    "tableCount": 93,
+    "algorithm": "Per-table canonical JSONB rows sorted lexically, MD5 aggregate; SHA256 of table summary",
+    "sha256": "9db604f704afdd7e2546699df9d17918e25ef797b322b0a7af12589615aaf7c9",
+    "tables": [
+      {
+        "table": "dxt_sample.access_grant",
+        "rows": 4,
+        "md5": "343379fc157c2e03ff1c6b5d034c65c9"
+      },
+      {
+        "table": "dxt_sample.assignment_selection",
+        "rows": 124,
+        "md5": "d5ece23c78408f379e34d970b9ffa6bb"
+      },
+      {
+        "table": "dxt_sample.command_receipt",
+        "rows": 1,
+        "md5": "18e98e4a49e0400875e20aa386513af3"
+      },
+      {
+        "table": "dxt_sample.legacy_unlinked_assignment",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "dxt_sample.material_mapping",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "dxt_sample.recipe_source_descriptor",
+        "rows": 1,
+        "md5": "d88acef061fc2859bce3eb26c0313b3a"
+      },
+      {
+        "table": "dxt_sample.recipe_source_history",
+        "rows": 3,
+        "md5": "02122d886f3529771105f065be4dcd4e"
+      },
+      {
+        "table": "dxt_sample.recipe_source_selection",
+        "rows": 3,
+        "md5": "234cc50c295beb59259a94535ba494b0"
+      },
+      {
+        "table": "dxt_sample.revision",
+        "rows": 1,
+        "md5": "537385011e705f8debace61af5193802"
+      },
+      {
+        "table": "dxt_sample.revision_clone_origin",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "dxt_sample.run_assignment_link",
+        "rows": 124,
+        "md5": "5dfca600da98e1b4c81eaa7d1602cdd4"
+      },
+      {
+        "table": "dxt_sample.sample",
+        "rows": 1,
+        "md5": "6263b3949f89a763f035ece4c53e0c1b"
+      },
+      {
+        "table": "public.auth_membership",
+        "rows": 2,
+        "md5": "1eef42c52b5b43a35c5ef19c5ad5bcc7"
+      },
+      {
+        "table": "public.auth_org_unit",
+        "rows": 2,
+        "md5": "92c6c409df3c1793046b2b031272d743"
+      },
+      {
+        "table": "public.auth_principal",
+        "rows": 3,
+        "md5": "b7305c450c95b762bfbb58d14db7a236"
+      },
+      {
+        "table": "public.configuration_access_grant",
+        "rows": 5,
+        "md5": "88d1019e0f3f204afe256a69f017f70d"
+      },
+      {
+        "table": "public.configuration_access_scope",
+        "rows": 2,
+        "md5": "5a4fd5b9cd0e1bf492ee235c354d9917"
+      },
+      {
+        "table": "public.configuration_activation",
+        "rows": 5,
+        "md5": "1bf871db7d6fcc0d614126ab3d872c7a"
+      },
+      {
+        "table": "public.configuration_authoring_receipt",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.configuration_authoring_state",
+        "rows": 1,
+        "md5": "3836de86efc75ac4a977e244221fa647"
+      },
+      {
+        "table": "public.configuration_definition_authorship",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.configuration_package",
+        "rows": 5,
+        "md5": "352072fb2d3e460b17c128ffde2e36c7"
+      },
+      {
+        "table": "public.configuration_package_draft",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.configuration_package_member",
+        "rows": 169,
+        "md5": "e7994bda40936b852352d358fc6a5833"
+      },
+      {
+        "table": "public.configuration_package_version",
+        "rows": 6,
+        "md5": "9cbed79ccdcdb6ce7fe4a76b954a0181"
+      },
+      {
+        "table": "public.configuration_revision",
+        "rows": 215,
+        "md5": "1a83fd43c5c62f286716216d97d18dac"
+      },
+      {
+        "table": "public.configuration_rule_state",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.decision",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.decision_evaluation_ref",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.decision_result_ref",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.decision_state",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.dxt_schema_migration",
+        "rows": 22,
+        "md5": "01497a58ac4dfc5b4fc90fa8b3f01e45"
+      },
+      {
+        "table": "public.engineer_evaluation",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.evaluation_current",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.evaluation_state",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.execution_command_receipt",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.execution_command_result",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.execution_current",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.execution_event",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.execution_observed_value",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.execution_state",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.experiment_run",
+        "rows": 8,
+        "md5": "b60588d3ba911b7c64bfc209af08f859"
+      },
+      {
+        "table": "public.idempotency_record",
+        "rows": 8,
+        "md5": "29a664f7a05979b741a9054aa5fbd017"
+      },
+      {
+        "table": "public.measurement_command_receipt",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_coordinate_value",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_dataset",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_execution",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_execution_subject",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_reference",
+        "rows": 52,
+        "md5": "8cc28a66d30ff511edb83d5dc6d00256"
+      },
+      {
+        "table": "public.measurement_site",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_state",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_summary",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_summary_source",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_validity_decision",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_value",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_value_lineage",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.next_action",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.reasoning_command_receipt",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.reasoning_criteria_definition",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.reasoning_criteria_revision",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.run_assignment",
+        "rows": 872,
+        "md5": "833d4b20878b91dfe8e40fe7d597be5c"
+      },
+      {
+        "table": "public.run_condition_assignment",
+        "rows": 500,
+        "md5": "7a4a2a800a6d609b64e1c8702cc5b1c7"
+      },
+      {
+        "table": "public.run_material_usage",
+        "rows": 124,
+        "md5": "aded019e80486240b538547e270754d6"
+      },
+      {
+        "table": "public.run_measurement_plan",
+        "rows": 2,
+        "md5": "ffcb382c9e9293a2ffcbbc313fd9df23"
+      },
+      {
+        "table": "public.run_measurement_plan_parameter",
+        "rows": 4,
+        "md5": "a9151fbe87aa5d7da77f77315e1141e2"
+      },
+      {
+        "table": "public.run_operation",
+        "rows": 130,
+        "md5": "bfb0439bd4dd54cb54bc2ccb620de750"
+      },
+      {
+        "table": "public.run_operation_group",
+        "rows": 496,
+        "md5": "ff3da50e37f8774ffbedb7ba3bd22e38"
+      },
+      {
+        "table": "public.run_reasoning_interpretation_adoption",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.run_reasoning_origin",
+        "rows": 8,
+        "md5": "0baecacafaa762fd5add775e85118ee7"
+      },
+      {
+        "table": "public.run_recipe_assignment",
+        "rows": 124,
+        "md5": "5a1840c9c5f6b97cb06bf88c31abc33c"
+      },
+      {
+        "table": "public.run_resource_usage",
+        "rows": 124,
+        "md5": "cfa98e5c4a6eec8ba86bdfcb38c1f672"
+      },
+      {
+        "table": "public.run_subject",
+        "rows": 74,
+        "md5": "501f5610f9c900e5debd116c743a3fe2"
+      },
+      {
+        "table": "public.run_subject_operation",
+        "rows": 3038,
+        "md5": "021cdac6145a9648f797982fe33f2a1b"
+      },
+      {
+        "table": "public.saved_analysis",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.saved_analysis_access",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.saved_analysis_access_grant",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.saved_analysis_command_receipt",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.saved_analysis_source_ref",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.study",
+        "rows": 2,
+        "md5": "624773fd472e5c334c69391879a81882"
+      },
+      {
+        "table": "public.study_access",
+        "rows": 2,
+        "md5": "7f416d7effb314c12aa06aaa14024326"
+      },
+      {
+        "table": "public.study_access_grant",
+        "rows": 40,
+        "md5": "0bccc96b42a9f4801a0dcfe8931a8a06"
+      },
+      {
+        "table": "public.study_creation_grant",
+        "rows": 1,
+        "md5": "ffd826f060c788b5ee9788d739fca4bd"
+      },
+      {
+        "table": "public.study_initial_reasoning_receipt",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.study_legacy_reasoning_selection",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.study_module_access",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.study_reasoning_adoption",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.study_setup_assignment",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.study_setup_command_receipt",
+        "rows": 2,
+        "md5": "fef856e57e5eda353ae272ddf03049fc"
+      },
+      {
+        "table": "public.study_setup_measurement_plan",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.study_setup_operation",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.study_setup_version",
+        "rows": 2,
+        "md5": "c3f5cab5cba7ff6f57b40cd6122ef895"
+      },
+      {
+        "table": "public.study_subject_default",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.subject",
+        "rows": 33,
+        "md5": "d1b79fa846fef7de5a77b98a181bcc41"
+      }
+    ]
+  },
+  "after": {
+    "label": "AGENT READ-ONLY OBSERVATION",
+    "humanAcceptance": "NOT RUN",
+    "name": "after-focus",
+    "recordedAt": "2026-11-29T09:57:10.336Z",
+    "tableCount": 93,
+    "algorithm": "Per-table canonical JSONB rows sorted lexically, MD5 aggregate; SHA256 of table summary",
+    "sha256": "9db604f704afdd7e2546699df9d17918e25ef797b322b0a7af12589615aaf7c9",
+    "tables": [
+      {
+        "table": "dxt_sample.access_grant",
+        "rows": 4,
+        "md5": "343379fc157c2e03ff1c6b5d034c65c9"
+      },
+      {
+        "table": "dxt_sample.assignment_selection",
+        "rows": 124,
+        "md5": "d5ece23c78408f379e34d970b9ffa6bb"
+      },
+      {
+        "table": "dxt_sample.command_receipt",
+        "rows": 1,
+        "md5": "18e98e4a49e0400875e20aa386513af3"
+      },
+      {
+        "table": "dxt_sample.legacy_unlinked_assignment",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "dxt_sample.material_mapping",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "dxt_sample.recipe_source_descriptor",
+        "rows": 1,
+        "md5": "d88acef061fc2859bce3eb26c0313b3a"
+      },
+      {
+        "table": "dxt_sample.recipe_source_history",
+        "rows": 3,
+        "md5": "02122d886f3529771105f065be4dcd4e"
+      },
+      {
+        "table": "dxt_sample.recipe_source_selection",
+        "rows": 3,
+        "md5": "234cc50c295beb59259a94535ba494b0"
+      },
+      {
+        "table": "dxt_sample.revision",
+        "rows": 1,
+        "md5": "537385011e705f8debace61af5193802"
+      },
+      {
+        "table": "dxt_sample.revision_clone_origin",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "dxt_sample.run_assignment_link",
+        "rows": 124,
+        "md5": "5dfca600da98e1b4c81eaa7d1602cdd4"
+      },
+      {
+        "table": "dxt_sample.sample",
+        "rows": 1,
+        "md5": "6263b3949f89a763f035ece4c53e0c1b"
+      },
+      {
+        "table": "public.auth_membership",
+        "rows": 2,
+        "md5": "1eef42c52b5b43a35c5ef19c5ad5bcc7"
+      },
+      {
+        "table": "public.auth_org_unit",
+        "rows": 2,
+        "md5": "92c6c409df3c1793046b2b031272d743"
+      },
+      {
+        "table": "public.auth_principal",
+        "rows": 3,
+        "md5": "b7305c450c95b762bfbb58d14db7a236"
+      },
+      {
+        "table": "public.configuration_access_grant",
+        "rows": 5,
+        "md5": "88d1019e0f3f204afe256a69f017f70d"
+      },
+      {
+        "table": "public.configuration_access_scope",
+        "rows": 2,
+        "md5": "5a4fd5b9cd0e1bf492ee235c354d9917"
+      },
+      {
+        "table": "public.configuration_activation",
+        "rows": 5,
+        "md5": "1bf871db7d6fcc0d614126ab3d872c7a"
+      },
+      {
+        "table": "public.configuration_authoring_receipt",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.configuration_authoring_state",
+        "rows": 1,
+        "md5": "3836de86efc75ac4a977e244221fa647"
+      },
+      {
+        "table": "public.configuration_definition_authorship",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.configuration_package",
+        "rows": 5,
+        "md5": "352072fb2d3e460b17c128ffde2e36c7"
+      },
+      {
+        "table": "public.configuration_package_draft",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.configuration_package_member",
+        "rows": 169,
+        "md5": "e7994bda40936b852352d358fc6a5833"
+      },
+      {
+        "table": "public.configuration_package_version",
+        "rows": 6,
+        "md5": "9cbed79ccdcdb6ce7fe4a76b954a0181"
+      },
+      {
+        "table": "public.configuration_revision",
+        "rows": 215,
+        "md5": "1a83fd43c5c62f286716216d97d18dac"
+      },
+      {
+        "table": "public.configuration_rule_state",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.decision",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.decision_evaluation_ref",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.decision_result_ref",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.decision_state",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.dxt_schema_migration",
+        "rows": 22,
+        "md5": "01497a58ac4dfc5b4fc90fa8b3f01e45"
+      },
+      {
+        "table": "public.engineer_evaluation",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.evaluation_current",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.evaluation_state",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.execution_command_receipt",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.execution_command_result",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.execution_current",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.execution_event",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.execution_observed_value",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.execution_state",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.experiment_run",
+        "rows": 8,
+        "md5": "b60588d3ba911b7c64bfc209af08f859"
+      },
+      {
+        "table": "public.idempotency_record",
+        "rows": 8,
+        "md5": "29a664f7a05979b741a9054aa5fbd017"
+      },
+      {
+        "table": "public.measurement_command_receipt",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_coordinate_value",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_dataset",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_execution",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_execution_subject",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_reference",
+        "rows": 52,
+        "md5": "8cc28a66d30ff511edb83d5dc6d00256"
+      },
+      {
+        "table": "public.measurement_site",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_state",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_summary",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_summary_source",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_validity_decision",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_value",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.measurement_value_lineage",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.next_action",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.reasoning_command_receipt",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.reasoning_criteria_definition",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.reasoning_criteria_revision",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.run_assignment",
+        "rows": 872,
+        "md5": "833d4b20878b91dfe8e40fe7d597be5c"
+      },
+      {
+        "table": "public.run_condition_assignment",
+        "rows": 500,
+        "md5": "7a4a2a800a6d609b64e1c8702cc5b1c7"
+      },
+      {
+        "table": "public.run_material_usage",
+        "rows": 124,
+        "md5": "aded019e80486240b538547e270754d6"
+      },
+      {
+        "table": "public.run_measurement_plan",
+        "rows": 2,
+        "md5": "ffcb382c9e9293a2ffcbbc313fd9df23"
+      },
+      {
+        "table": "public.run_measurement_plan_parameter",
+        "rows": 4,
+        "md5": "a9151fbe87aa5d7da77f77315e1141e2"
+      },
+      {
+        "table": "public.run_operation",
+        "rows": 130,
+        "md5": "bfb0439bd4dd54cb54bc2ccb620de750"
+      },
+      {
+        "table": "public.run_operation_group",
+        "rows": 496,
+        "md5": "ff3da50e37f8774ffbedb7ba3bd22e38"
+      },
+      {
+        "table": "public.run_reasoning_interpretation_adoption",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.run_reasoning_origin",
+        "rows": 8,
+        "md5": "0baecacafaa762fd5add775e85118ee7"
+      },
+      {
+        "table": "public.run_recipe_assignment",
+        "rows": 124,
+        "md5": "5a1840c9c5f6b97cb06bf88c31abc33c"
+      },
+      {
+        "table": "public.run_resource_usage",
+        "rows": 124,
+        "md5": "cfa98e5c4a6eec8ba86bdfcb38c1f672"
+      },
+      {
+        "table": "public.run_subject",
+        "rows": 74,
+        "md5": "501f5610f9c900e5debd116c743a3fe2"
+      },
+      {
+        "table": "public.run_subject_operation",
+        "rows": 3038,
+        "md5": "021cdac6145a9648f797982fe33f2a1b"
+      },
+      {
+        "table": "public.saved_analysis",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.saved_analysis_access",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.saved_analysis_access_grant",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.saved_analysis_command_receipt",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.saved_analysis_source_ref",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.study",
+        "rows": 2,
+        "md5": "624773fd472e5c334c69391879a81882"
+      },
+      {
+        "table": "public.study_access",
+        "rows": 2,
+        "md5": "7f416d7effb314c12aa06aaa14024326"
+      },
+      {
+        "table": "public.study_access_grant",
+        "rows": 40,
+        "md5": "0bccc96b42a9f4801a0dcfe8931a8a06"
+      },
+      {
+        "table": "public.study_creation_grant",
+        "rows": 1,
+        "md5": "ffd826f060c788b5ee9788d739fca4bd"
+      },
+      {
+        "table": "public.study_initial_reasoning_receipt",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.study_legacy_reasoning_selection",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.study_module_access",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.study_reasoning_adoption",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.study_setup_assignment",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.study_setup_command_receipt",
+        "rows": 2,
+        "md5": "fef856e57e5eda353ae272ddf03049fc"
+      },
+      {
+        "table": "public.study_setup_measurement_plan",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.study_setup_operation",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.study_setup_version",
+        "rows": 2,
+        "md5": "c3f5cab5cba7ff6f57b40cd6122ef895"
+      },
+      {
+        "table": "public.study_subject_default",
+        "rows": 0,
+        "md5": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "table": "public.subject",
+        "rows": 33,
+        "md5": "d1b79fa846fef7de5a77b98a181bcc41"
+      }
+    ]
+  },
+  "humanAcceptance": "NOT RUN"
+}

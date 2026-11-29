@@ -1,0 +1,68 @@
+{
+  "recordedAt": "2026-11-29T09:46:20.235904+00:00",
+  "baseHead": "f97d9807459f54a2c0e9438f69ca5d1990c807d8",
+  "kind": "AGENT_AUTOMATED_VALIDATION",
+  "humanAcceptance": "NOT RUN",
+  "postgresVersion": "18.7 (Postgres.app)",
+  "environment": "Each suite creates and destroys a new temporary native PostgreSQL cluster. No project env connection or existing UAT data used.",
+  "tests": {
+    "group_native": {
+      "passed": 1,
+      "failed": 0,
+      "covers": "Both domains, stable identity, group allocation/value/role/copy, invalid rollback, old writer, locking, restart"
+    },
+    "recipe_source_native": {
+      "passed": 1,
+      "failed": 0,
+      "covers": "Exact pinned Sources, common/group/subject/CLEAR, redaction, copy, usage, immutable history, scientific revocation, restart; existing QA01 assertion remains unchanged"
+    },
+    "run_judgment_native": {
+      "passed": 1,
+      "failed": 0,
+      "covers": "Both domains, optional basis/results/Evaluation/reason, exact history, retry/CAS, separate NextAction permissions; newly added both-basis admin/revoked/out-of-scope denial and actual simultaneous two-writer conflict"
+    },
+    "sample_runtime_native": {
+      "passed": 15,
+      "failed": 0,
+      "covers": "Registration, immutable revision clone origins, concurrent append, exact Run link and usage, copy, clear/remove/readd, read revocation concurrency, SQL runtime role enforcement"
+    }
+  },
+  "modifiedFiles": [
+    "tests/postgres-run-judgment-contract.ts"
+  ],
+  "productCodeChanged": false,
+  "schemaChanged": false,
+  "evidence": [
+    {
+      "path": "docs/enhancement/evidence/stabilization/group-native.log",
+      "sha256": "8d1bb657b1e2a07d673efe2d0f551d2125d1c5fdf3b95ed12088c2e63127466d"
+    },
+    {
+      "path": "docs/enhancement/evidence/stabilization/source-native.log",
+      "sha256": "6e16a632d2d2b98e51ef0b7bd34f97b1d010556d092707e3a42ed1657d5abb36"
+    },
+    {
+      "path": "docs/enhancement/evidence/stabilization/judgment-native.log",
+      "sha256": "8bbd38faf1f00b712d7c3882b6565296adf3b8693ce20cc9e5651085e02a952d"
+    },
+    {
+      "path": "docs/enhancement/evidence/stabilization/sample-native.log",
+      "sha256": "8346e786df4d541d0d2b01647e914564c9900d87e84830c596ac8a8511f2cd73"
+    },
+    {
+      "path": "docs/enhancement/evidence/stabilization/contracts-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "newTestFileSha256": "bd398753b39b12b8cda8e763dbadb745038c553404261fec77317bea40438978",
+  "notes": [
+    "An initial new test assertion assumed chronology in provenance array order. The API orders by stable record identity; assertion was corrected to compare retained records by identity. No runtime defect was demonstrated.",
+    "QA02–QA13 authoritative definitions were not found by local docs/enhancement search; A01–A35 is existing traceability, not a fabricated QA renumbering.",
+    "No product defect found in this native review. Full final regression and final-head execution are owned by integration."
+  ],
+  "remaining": [
+    "Broader browser Source scope/CLEAR/denial matrix, repeated Operation UI, large-grid keyboard/scroll interactions and Human UAT are not established by these native tests.",
+    "A23 creator-specific request evidence is not separately added; responsibility/admin/revoked and out-of-scope grants were exercised directly through the judgment repository.",
+    "No comprehensive full-database pre/post golden of every historic table was created. Existing targeted snapshot/history preservation contracts passed."
+  ]
+}
