@@ -1,0 +1,600 @@
+✔ Group Delta: subject override records inherited Group value and role, never unrelated common value (1.539625ms)
+✔ Group Delta: repeated edits preserve original value and original role together (0.318667ms)
+✔ Group Delta: rename and Skip are separate explicit changes; old writers cannot discard design (1.93125ms)
+✔ Group Delta: removing an edited assignment preserves the original role provenance (0.334666ms)
+✔ Group Delta: new scope repeated edits retain original absence, not invented prior values (0.33575ms)
+✔ QA-01 display renumbering preserves recorded history and does not hide Group identity changes (1.121667ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 197.705625
+✔ upgrade preserves legacy excluded interpretation and stable operation identities (1.577917ms)
+✔ subject > group > common inherits empty values and preserves 0, invalid, false and role (1.003208ms)
+✔ explicit grouping and removal never turn unassigned into Skip; overrides survive (0.890792ms)
+✔ group duplication copies conditions without sharing identity or changing original (0.175292ms)
+✔ rendering legacy groups is read-only until explicit conversion and KO/EN distinguish states (17.918459ms)
+✔ 1000 Operations × 25 Subjects begins with 50 collapsed summaries and no condition inputs (45.18825ms)
+✔ warning text is explicitly non-blocking and translated without changing identifiers (0.599583ms)
+✔ Source condition copy retains exact revisions and explicit CLEAR but uses fresh identity (0.299917ms)
+✔ V2 accessible descriptions and Subject guidance distinguish allocation, Skip and missing (1.85975ms)
+✔ QA-01 consecutive Split display excludes Base and preserves identity, custom description and input snapshot (0.617042ms)
+✔ QA-01 shared editor renders derived sequence and separate optional descriptions in KO/EN (3.025833ms)
+✔ QA-02 legacy conversion cannot infer excluded Subjects as Unassigned, Common or Skip (0.621834ms)
+✔ QA-02 returning Common retains explicit Skip and requires explicit resolution of Unassigned (0.224375ms)
+✔ QA-02 explicit transition survives the Plan projection/validation boundary without altering legacy source (1.877125ms)
+✔ QA-09 persisted 1200×25 Group Plan is collapsed on the first React render before effects (139.938417ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 446.818375
+✔ Group membership is explicit: COMMON is not Base; deleting Group is UNASSIGNED, not Skip (11.29775ms)
+✔ Subject > Group > common resolves value and role together, independently of storage order, including zero/false (1.797416ms)
+✔ Missing and Unassigned warn without blocking; structural invalidity remains distinct (5.417375ms)
+✔ 1200 Operations x 25 Subjects resolves bounded state without expanding Group condition storage (238.186167ms)
+✔ Planned Skip preserves unexpected Actual evidence and has no fabricated planned/default condition (4.906333ms)
+✔ Missing V2 Plan rows stay editable and value-only Subject edits retain inherited Group intent (6.805417ms)
+✔ QA-09 expanded Grid resolves assignments once per Subject per projection and never reuses stale values (2009.945333ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2753.665833
+✔ old revision copies full data independently and allocates latest + 1, retaining false and zero (1.737375ms)
+✔ clone source and optional change reason are validated without requiring a reason (6.775875ms)
+✔ KO and EN revision form expose source, next number, original data and optional reason (14.971709ms)
+✔ unlinked Source selection is not access denial; only explicit denial masks an empty revision (1.846167ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 175.771875
+✔ Recipe Source: Subject > Group > Operation and order-independent inheritance (1.041875ms)
+✔ Recipe Source: CLEAR and permission denial stop inheritance without pretending Missing (3.3735ms)
+✔ Recipe Source: exact Recipe/Parameter identity and distinct Source slots (0.321625ms)
+✔ Recipe Source: rejects duplicate scope, invalid empty selection and mixed scope (1.232292ms)
+✔ Recipe Source: copies independent binding and Operation identities with exact revisions unchanged (0.304375ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 141.50525
+✔ copy policy is prospective, discloses legacy effective value and role changes without rewriting source (2.652459ms)
+✔ copy confirmation shows changed values and final effective values in KO/EN without authoring (13.391709ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 211.754708
+✔ 1,200 Operations × 25 Subjects compare once per Subject, preserve priority/Skip and detect value/role changes (1902.440125ms)
+✔ 1,200 Operation readiness resolves once per Subject and retains invalid-value rejection (2071.939542ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4213.31025
+✔ V1 Plan and Actual consumers preserve zero and effective Subject intent in either order (24.505417ms)
+✔ V1 Plan clearing restores common value and role; invalid nonblank input remains explicit (14.002709ms)
+✔ V1 non-applicable Subject stays N/A and rejects cell edits regardless of override (7.775333ms)
+✔ Legacy consumers retain historical order and common role with no prospective cell badges (7.066083ms)
+✔ V1 Actual Recipe acquisition follows effective Subject Recipe and explicit commands, legacy unchanged (10.518417ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 282.881625
+✔ persisted generic lifecycle reads exact Run without profile, reasoning, or implicit initialization (3.479084ms)
+✔ lifecycle messages distinguish actionable permission/conflict from infrastructure detail (0.375291ms)
+✔ Measurement entry offers only the exact configured step parameters and point (0.652916ms)
+✔ Analysis entry keeps exact persisted Study identity instead of a generic route slug (0.783292ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 198.246959
+✔ Wafer and Specimen distinguish applicable Missing, non-applied N/A and numeric zero from exact plan scope (2.233833ms)
+✔ same parameter at repeated Operations stays scoped by exact planned execution and measurement point (0.453541ms)
+✔ real out-of-plan evidence is retained with original IDs and official inclusion/exclusion (12.9535ms)
+✔ Subject-only filtering retains authorized dataset context for a non-applied expectation with no acquired values (1.035459ms)
+✔ unknown legacy, unplanned, ambiguous and mismatched contexts never infer non-application (0.57425ms)
+✔ disjoint parameters do not invent expectations at unrelated Operations; unexpected values remain visible (0.259417ms)
+✔ exact snapshot metadata preserves split/merge membership without treating an absent membership record as false (0.816833ms)
+✔ Saved Analysis keeps exact evidence pins and restores N/A without inventing source references (2.348542ms)
+✔ KO/EN table shows explicit N/A and Operation scope; chart counts only genuinely Missing rows (5.180125ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 257.941708
+✔ required/optional metadata shows missing participation coverage without fabricating values (46.829958ms)
+✔ KO/EN format feedback preserves literal values, units and persisted role (16.666417ms)
+✔ Measurement grid exposes supporting prerequisites and never adds them automatically (3.653708ms)
+✔ Subject removal prunes only its participation and scoped conditions (2.180042ms)
+✔ Unified matrix renders objects and scoped assignments without changing scope or value order (8.288417ms)
+✔ Create-first actions need no preview, remain retryable after invalid input, and never render a durable confirm (2.81025ms)
+✔ authoritative errors locate exact scoped conditions without marking non-applicable Subjects missing (1.401833ms)
+✔ common invalid values attach to their editable cell and feedback renders next to the input (5.20775ms)
+✔ creation review preserves snapshot and shows subjects, order, application, conditions and final-only action (6.04875ms)
+✔ Clearing a Subject condition inherits common value without writing an empty assignment (0.572417ms)
+✔ Common-only conditions stay collapsed; existing Subject values are visible without mutation (7.279166ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 485.038291
+✔ Execution prerequisites never manufacture scientific values or require Target/Next Action (2.817584ms)
+✔ Optional Evaluation Criteria accept no Next Action without changing explicit Target requirements (17.317417ms)
+✔ Researcher errors are actionable and never expose raw technical failure text (23.335167ms)
+✔ Approved intent labels retain unchanged persisted enums and comparison definition (0.1445ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 341.564584
+✔ Setup schema preflight identifies missing fields without changing scientific payloads (3.088041ms)
+✔ Invalid missing-Operation API request fails before application/repository dispatch (22.666875ms)
+✔ Saved process-only Setup explains the actual missing Measurement prerequisite and next action (0.267125ms)
+✔ Busy, unsaved/failed-save state, permission and closure remain distinct blockers (0.25825ms)
+✔ Unavailable exact references block Target with remediation, without creating defaults (0.156917ms)
+✔ All prerequisite explanations translate in KO/EN, and VARIED values retain their semantics with the approved label (0.523959ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 203.513625
+✔ Bootstrap contracts admit generic slugs but require explicit Subjects, Operations and Targets (2.649584ms)
+✔ Explicit Study projection does not invent unchecked Plan variables; legacy projection remains unchanged (9.050292ms)
+✔ Bootstrap primary actions and readiness explanations have KO/EN labels (0.276334ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 148.011708
+✔ Study creation only succeeds after a matching authoritative identity read (4.345584ms)
+✔ Study creation and persisted identity use KO/EN labels without invented ownership or scientific defaults (25.006958ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 340.149458
+✔ validation stays pending until the authoritative exact result completes; duplicate requests coalesce (4.577917ms)
+✔ a rejected revalidation immediately withdraws prior PASS and supports retry (1.976417ms)
+✔ sync validator errors and unauthorized rejections never become PASS (0.279333ms)
+✔ wrong exact-version results cannot pass (1.173875ms)
+✔ late completion for a previous selection or repository snapshot does not validate the current session (1.120083ms)
+✔ PHOTO and CMP exact packages use the existing validator without configuration mutation (2.966167ms)
+✔ deep-link and review initial render never call commands or show PASS, in KO and EN (75.300083ms)
+✔ scope permission projection disables validation and activation for a denied viewer (19.971625ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 422.171375
+✔ Run judgment is independent from Criteria, individual Evaluation and missing results (14.548958ms)
+✔ evaluation-only permission remains independent from decision permission (2.9495ms)
+✔ read-only workspace has no editable forms and a disabled primary save action (2.42175ms)
+✔ Korean and English keep explicit draft and save boundaries (10.203958ms)
+✔ Evaluation edits never gate independent Run judgment or fabricate evaluation evidence (1.51775ms)
+✔ Run judgment with optional empty rationale persists without a result or evaluation (3.291584ms)
+✔ failed, unauthorized, empty or stale save acknowledgements cannot produce success (1.478625ms)
+✔ Complete Run saves existing Decision/Next Action evidence, preserves raw result and Plan, and creates no Run (1.496292ms)
+✔ Next Run conclusion produces a preview; only explicit create invokes Run creation and returns its number (4.487333ms)
+✔ decision-only permission can use an existing exact Evaluation without enabling evaluation editing (2.271ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 335.869459
+✔ 25-wafer branch/rejoin is membership lineage, with ten excluded wafers throughout (3.480666ms)
+✔ single and multi-subject changes are immutable and preserve assignments/other operations (0.989875ms)
+✔ readonly edits and unknown subject/operation IDs are rejected (0.732959ms)
+✔ new downstream operation inherits previous participants; explicit membership and subsequent deltas win (2.722334ms)
+✔ Actual projection excludes every nonparticipant from missing counts (161.23475ms)
+✔ unexpected Actual with null planned identity remains traceable and flagged without missing expectations (64.303833ms)
+✔ planned Measurement exists before acquisition; only 15 participating Subjects are pending (7.268375ms)
+✔ out-of-plan Measurement observations remain visible even if excluded from effective summary (0.215292ms)
+✔ compact bilingual participation editor supports 25 checkboxes and readonly Apply (3.120042ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 526.540917
+✔ Series Explorer scale projection supports 100+ latest-first Runs without domain records (3.530791ms)
+✔ Series defaults materialize independent Run snapshots with exact reference revisions (1.645334ms)
+✔ Run override, ad-hoc configuration, and next Run provenance remain explicit (0.672208ms)
+✔ validated seed has 14 typed scalar conditions and one native material condition per run (0.390083ms)
+✔ Run 4 changes energy and the exact sample revision (2.307375ms)
+✔ Run 3 exposes the sample substitution as a material delta (0.553958ms)
+✔ same sample code with a different pinned revision is still a material change (0.365458ms)
+✔ baseline has no predecessor values (0.239708ms)
+✔ new condition outside type recommendations works without a Run schema change (11.047708ms)
+✔ removed conditions are explicit deltas (11.234209ms)
+✔ unit and definition revisions are not silently treated as unchanged (7.9785ms)
+✔ same reference code in another governance scope is a separate condition concept (29.455459ms)
+✔ inheritance copies values and native revision references without reusing instance IDs (1.19275ms)
+✔ measurement and evaluation presentation come from configured definitions (0.8395ms)
+✔ new measurement renders from configuration and zero baselines are not divided by zero (5.834125ms)
+✔ type mismatches and invalid configured options are rejected (7.1185ms)
+✔ dangling references and cross-run attachment are rejected (13.826584ms)
+✔ duplicate concepts, usage bindings and cyclic lineage are rejected (18.116666ms)
+✔ a native sample revision can be reused across different series and projects (6.742042ms)
+✔ native sample search, revision history and usage history are independent of external systems (0.650917ms)
+✔ native property image evidence need not belong to an experiment run (6.334167ms)
+✔ sample master contains requested revision histories and exact D035 run usages (0.3305ms)
+✔ nested revision comparison finds D035 ratio and sample property changes (3.477459ms)
+✔ material fingerprints are deterministic and ignore record IDs (1.596916ms)
+✔ ExperimentSeries has no project owner and can exist without a Project relation (6.441458ms)
+✔ Projects and experiment series form an explicit many-to-many relationship (5.342542ms)
+✔ intent fields are optional while targets may reference measurement definitions (11.227208ms)
+✔ criteria remain distinct from targets and recorded decision assessments (7.102834ms)
+✔ configured criteria must be represented in a recorded Decision (6.927416ms)
+✔ Reference Studio classifies Process areas without adding Run fields (0.298458ms)
+✔ condition definitions separate subject context and support explicit references and scopes (0.1955ms)
+✔ measurement selection resolves coordinate collection requirements (0.45925ms)
+✔ Run operation plans preserve a one-to-many process-step boundary (6.958833ms)
+✔ CMP registration drafts pin exact definitions and SampleRevision (4.585708ms)
+✔ supporting collection parameters resolve without becoming engineer selections (0.886709ms)
+✔ next Run concepts carry the ordered operation snapshot without reusing step IDs (0.336334ms)
+✔ one physical wafer preserves continuity across changing observed lot and slot identities (0.215541ms)
+✔ execution events preserve actual context separately from intended process steps (0.110709ms)
+✔ manufacturing identity changes do not contribute to ExperimentDelta (2.056458ms)
+✔ planned execution uses wafer by process-step grain and keeps process and measurement roles explicit (0.5525ms)
+✔ Reference Studio operation role is explicit rather than inferred from names (0.313333ms)
+✔ site measurement values retain wafer, parameter, coordinates, and source context (0.369375ms)
+✔ wafer summaries preserve site-value lineage and source versus DXT origin (0.831ms)
+✔ measurement operations use reusable operation-specific coordinate sets (0.37275ms)
+✔ measurement exclusions preserve 100 raw BCD sites and produce one 97-point effective state (3.280875ms)
+✔ latest validity decision can include an excluded point again without altering raw data (0.407125ms)
+✔ standard representative statistics use effective values and retain source summary separately (1.013917ms)
+✔ manual wafer and site measurements are normal MeasurementValues with preserved coordinates (0.312125ms)
+✔ MeasurementGroup references observations without copying or calculating them (0.294334ms)
+✔ arithmetic preparation matches identical Sites and keeps unequal input counts visible (0.229125ms)
+✔ all four structured arithmetic operators execute without arbitrary formulas (5.724041ms)
+✔ saved recipe retains logic but does not bind execution datasets (0.284959ms)
+✔ wafer analysis composes comparable wafers across Runs with typed provenance (0.438667ms)
+✔ analysis keeps missing derived results empty and reports only plottable wafers (0.399958ms)
+✔ SavedAnalysis crosses Series without a Series owner (3.174625ms)
+✔ Series targets, engineer evaluation, and configured Next Action remain distinct (0.154709ms)
+✔ material and resource usage support wafer-aware operation context (0.112625ms)
+✔ repeated measurement executions retain PRE POST and remeasurement identity (0.151875ms)
+✔ saved analysis pins explicit wafer membership and lightweight view configuration (0.332667ms)
+✔ experimental intent role is shared without collapsing explicit assignment identities (0.166875ms)
+✔ target achievement is recomputed projection over target and observed result references (0.181542ms)
+✔ saved analysis pins datasets and representative results without copying values (0.194916ms)
+✔ SITE analysis grain requires site references under explicitly selected wafers (2.930583ms)
+✔ experiment Position and measurement Site remain separate with no implicit mapping (0.389417ms)
+✔ Series Workspace projection supports optional defaults, zero-or-many Runs, and multiple targets (0.381709ms)
+✔ Series Workspace keeps multiple summary results without mandatory closure (0.135958ms)
+✔ Series Run projection is latest-first and presents semantic delta rather than a full snapshot (0.603917ms)
+✔ Series default measurement plan contains intent only and no acquisition technology (0.447875ms)
+✔ Run Planning scenarios are independent full snapshots with valid Subject by Operation connectivity (0.916375ms)
+✔ common settings specialize through wafer overrides without mutating defaults (0.429125ms)
+✔ Run Planning preserves explicit recipe material resource and variable roles (0.244167ms)
+✔ Material usage can remain wafer-wide or carry an optional process-step association (0.454375ms)
+✔ Operation wafer and Position condition specialization remains separate from Measurement Site (0.270583ms)
+✔ Measurement plans preserve PRE POST intent and exclude acquisition provenance (0.432084ms)
+✔ Run delta spans explicit setup categories without becoming the stored snapshot (1.705333ms)
+✔ Run Planning additions preserve Series Workspace and cross-Series Analysis projections (0.221833ms)
+✔ varied setup presentation summarizes Subject assignments instead of a common value (1.230625ms)
+✔ CMP pressure and slurry preserve explicit varied assignments (0.28125ms)
+✔ workspace selection preserves operation and subject across view changes (0.782083ms)
+✔ Variable Composer creates sequence and group assignments without changing assignment kind (0.569917ms)
+✔ workspace projections support common collapsing focus filtering and both areas (0.383125ms)
+✔ workspace resolution and varied versus changed remain independent state (0.823292ms)
+✔ Reference options resolve from selected Operation applicability without cross-area mixing (3.655375ms)
+✔ selected Operation provides Area context for future multi-area Runs (0.328917ms)
+✔ scope range overlay normalizes reverse drag and preserves manufacturing history (1.456416ms)
+✔ scope confirmation requires actual selected wafers and supports range collections (0.476ms)
+✔ staged scope subjects can change after a provisional range without mutating source or confirmed references (1.214041ms)
+✔ inline FIXED and VARIED edits project through the same assignments and retain typed references (1.9415ms)
+✔ manual focus augments varied and measurement focus within the selected experiment (0.444083ms)
+✔ Run planning persistence round-trips scope and variables and rejects wrong Run or invalid references (40.646958ms)
+✔ Add Variable options are operation-specific and sequence supports arbitrary selected wafers (3.021333ms)
+✔ Recipe Material and Resource intent stays editable without collapsing typed assignments (0.735166ms)
+✔ configuration packages validate exact revisions before activation (4.17025ms)
+✔ Run pinning preserves historical package semantics and never substitutes latest (1.329584ms)
+✔ PHOTO and CMP use one resolver while their package definitions stay isolated (0.488625ms)
+✔ workspace assignments pin exact references resolved by the Run package (0.366666ms)
+✔ equal-specificity applicability conflicts fail deterministically (2.178417ms)
+✔ configured roles are defaults; explicit assignments and value differences do not infer intent (1.378583ms)
+✔ configuration repository exposes ACTIVE artifacts as immutable exact versions (3.599125ms)
+✔ definition authoring always creates a new immutable revision (5.645416ms)
+✔ atomic package activation preserves historical Run pins (16.475625ms)
+✔ invalid package activation rolls back atomically (5.118833ms)
+✔ repository-backed resolver accepts exact pins only and shares the PHOTO CMP path (6.920708ms)
+✔ Reference Studio applicability projection exposes Energy and Pressure through one structured model (3.774458ms)
+✔ Reference Studio context summary is generated from selected applicability data (67.014334ms)
+✔ Reference Studio resolver preview returns the workspace resolver output for an exact pin (3.147209ms)
+✔ Reference Studio package summary preserves exact manifest access and historical safety (2.743166ms)
+✔ Reference Studio refined projections contain no scenario-name branches (0.373084ms)
+ℹ tests 108
+ℹ suites 0
+ℹ pass 108
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1309.594584
+✔ Korean is default and each translation preserves interpolation slots (36.672292ms)
+✔ canonical terminology and scientific interpolation remain separate (12.552166ms)
+✔ English and Korean Plan preserve identical control values, grid identity and scientific snapshot (89.671708ms)
+✔ translated option labels always retain explicit untranslated values (7.683792ms)
+✔ Sample validation identifies visible fields without exposing technical paths (1.378334ms)
+✔ persisted Run Evaluation entry is reachable before criteria and evidence load in KO/EN (51.852542ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 889.941417
+✔ Sample catalog and detail localize labels without changing material identifiers or values (58.854208ms)
+✔ Studio views and package review are read-only on render and use repository exact versions (753.018292ms)
+✔ Sample revision screens preserve exact revision data, nested composition and usage isolation in both locales (53.413208ms)
+✔ Draft revision presentation uses actual status and empty usage without inventing activation or QC evidence (10.45325ms)
+✔ Production Samples never render fixture identity or claim verified Sample usage (6.048292ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1665.867875
+✔ Run source and resolved preview have distinct actions without changing the snapshot (51.120667ms)
+✔ Readiness and missing Existing Run selection still block creation/review (19.606208ms)
+✔ Study creation denies users without explicit creation grants (5.91475ms)
+✔ Study filters only narrow the provided authorized list and never manufacture metadata (19.655042ms)
+✔ English and Korean use the same preview values and source identifiers (19.770458ms)
+✔ Preview units are presentation metadata from the exact package, with no latest fallback (3.897084ms)
+✔ Study FINAL shell shares navigation and uses repository counts in both locales (18.528084ms)
+✔ Run list retains exact destinations and lifecycle state; review retains assignment kinds (65.215833ms)
+✔ Home FINAL empty projection retains navigation and empty calendar structure in both locales (15.149334ms)
+✔ Home FINAL preserves server counts, exact links and recorded periods rather than design sample data (9.327083ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 897.189625
+✔ exact Saved Analysis entry never renders default Study results before the requested identity resolves (24.791292ms)
+✔ historical Run routes request their exact identity instead of the latest Run (0.7125ms)
+✔ Production legacy workspace redirects preserve exact Run identity (1.041875ms)
+✔ Production canonical prototype URLs never mount fixture authoring components (0.802875ms)
+✔ expand/collapse is independent selection state and has explicit accessible affordance (4.407416ms)
+✔ collapsed summaries advertise unique variables and exclude base Recipe (2.762083ms)
+✔ CMP matrix renders actual wafer columns, varied values and merged fixed editors (38.082542ms)
+✔ SubjectRef renders without wafer fields and PhysicalWafer projects through the semiconductor adapter (20.927166ms)
+✔ generic applicability resolution is name-agnostic and respects subject type and grain (0.843375ms)
+✔ typed variable validation rejects invalid numbers and unknown references (31.311208ms)
+✔ configured role yields to explicit role and differing subject values do not infer intent (0.950166ms)
+✔ Engineering Grid projection scales to 100 Operations and 25 SubjectRef columns (64.087208ms)
+✔ Engineering Grid reusable projection has no scenario or variable-name branches (0.421ms)
+✔ planned Operation resolves to immutable actual execution by explicit planned item identity (4.591333ms)
+✔ actual execution projects by generic SubjectRef and preserves source provenance (42.341958ms)
+✔ Recipe Equipment and comparable variable values expose MATCH and CHANGED independently (12.544666ms)
+✔ missing actual remains null and does not alter VARIED experimental intent (1.676667ms)
+✔ resolved planning defaults remain comparable when no explicit snapshot assignment exists (1.855084ms)
+✔ observed Lot change preserves resolved PhysicalWafer continuity (1.745125ms)
+✔ PHOTO Run 18 and CMP Run 12 actual scenarios resolve without reusable name branches (49.568709ms)
+✔ measurement values resolve by SubjectRef with Parameter and Unit definitions (2.238458ms)
+✔ Site measurement preserves Site identity and never becomes experiment Position (0.634708ms)
+✔ missing measurement stays absent rather than becoming zero (0.405709ms)
+✔ raw values remain immutable while exclusion remains attached as validity state (1.593917ms)
+✔ MeasurementExecution remains distinct from linked process Execution evidence (0.416041ms)
+✔ measurement provenance preserves source acquisition dataset and raw/derived origin (0.471084ms)
+✔ CMP measurement keeps PRE and POST as distinct MeasurementExecutions with lineage (0.73625ms)
+✔ reusable measurement projection contains no semiconductor scenario branches (0.5485ms)
+✔ target achievement pins the configured Target and exact representative result (2.647084ms)
+✔ target calculation distinguishes achieved, out of range, and invalid configuration (0.389875ms)
+✔ missing result and non-comparable result remain explicit (0.281084ms)
+✔ Site observations never substitute for a Subject summary target (0.399959ms)
+✔ engineer interpretation remains separate and can disagree with achievement (0.479709ms)
+✔ PHOTO and CMP evaluations preserve measurement-point lineage (0.980458ms)
+✔ reusable evaluation projection contains no scenario or parameter-name branches (0.3135ms)
+✔ Next Action links Engineer Evaluation and Target Achievement without changing either (0.609291ms)
+✔ configured Next Action preserves scientific rationale and has no PMS fields (0.198292ms)
+✔ Create Next Run uses previous-run resolver semantics and creates a complete snapshot (0.933042ms)
+✔ next Run UX projection separates inherited context from explicit delta (0.179958ms)
+✔ PHOTO and CMP use different configured scientific continuation paths (0.167541ms)
+✔ next Run preview rejects unknown changes and never mutates the source Plan (1.086917ms)
+✔ reusable Decision continuation has no scenario or scientific-name branches (0.411459ms)
+✔ Evaluation FINAL presents result, comment and conclusion without losing continuation actions (9.053333ms)
+✔ Additional Measurement preview renders selected scientific context and local CTA (3.033666ms)
+✔ PHOTO Next Run action opens the inherited and changed delta preview (4.29925ms)
+✔ technical provenance remains in Details while the primary reasoning flow stays semantic (3.007542ms)
+✔ role transitions use selected wafers, update shared projections, and preserve source operations (1.846334ms)
+✔ measurement expands to planning context rather than a variable matrix (1.268ms)
+✔ shared editor isolates PHOTO/CMP and edited context restores without duplicating history (10.259084ms)
+✔ Operation backbone has six context columns and no duplicated subject values (19.817791ms)
+✔ strict scope mode suppresses editing in both range and subject stages and restores planning unchanged (26.995542ms)
+✔ scope side panel keeps actions separate from subject candidates and includes coded boundaries (4.886625ms)
+✔ Home links Study names and exact current Run projections independently (0.323542ms)
+✔ Study detail exposes a dedicated Runs view and shares one component for PHOTO and CMP (0.389584ms)
+✔ Run creation sources stay concise and contain no PMS semantics (0.301708ms)
+✔ inherited preview explains the source and compact inherited setup (0.585458ms)
+✔ Study Default and Previous Run materialize explicit provenance (1.175458ms)
+✔ new Run is an independent full snapshot and leaves its source immutable (0.834375ms)
+✔ new Run preserves the exact Configuration Package pin (0.669083ms)
+✔ empty Study Run list provides a first-Run action instead of an empty table (0.4965ms)
+✔ Definition Grid stands alone and Inspector is closed by default (1.242334ms)
+✔ Definition Inspector is optional depth with usage and collapsed technical details (1.139375ms)
+✔ shared Inspector drawer has a true closed state (3.366583ms)
+✔ Reference Studio reusable Definition surface has no scenario-name branches (0.955709ms)
+✔ Study page exposes Overview Experiment Setup and Runs as one context (1.434959ms)
+✔ Study Setup projects an Operation to Item hierarchy (3.058833ms)
+✔ Study Add Item uses the authoritative package and applicability resolver (4.066084ms)
+✔ non-applicable Study items are excluded by exact context (4.190084ms)
+✔ Definition metadata controls Study value editors and validation (3.076042ms)
+✔ Study Default materializes selected defaults into Run creation (3.209583ms)
+✔ Study-created Run is independent and preserves exact package provenance (1.867167ms)
+✔ later Study Setup edits do not mutate a historical Run and affect a future Run (3.672458ms)
+✔ Study Item Inspector is optional and closed by default (0.777167ms)
+✔ PHOTO and CMP share one name-agnostic Study Setup component (4.233833ms)
+✔ Reference Applicability and Package use optional shared Inspectors (0.670542ms)
+✔ Study Add Item rejects an item outside the selected Operation resolver result (4.922792ms)
+✔ SPECIMEN resolves through SubjectRef without becoming a renamed Wafer (0.271625ms)
+✔ Material package and applicability use the existing repository resolver (4.67625ms)
+✔ Material Study Setup and Run creation reuse shared full-snapshot materialization (6.233333ms)
+✔ structured formulation preserves raw ingredient identity and wt-percent composition (0.363708ms)
+✔ Material Engineering Grid preserves explicit VARIED intent for Specimens (3.522958ms)
+✔ manual execution is representable without MES or wafer identity evidence (0.229125ms)
+✔ Material measurements use Subject grain without Site and retain raw provenance (0.506166ms)
+✔ Material evaluation and Next Action reuse frozen lifecycle projections (0.365375ms)
+✔ Material reusable surfaces contain no scenario-name branches or semiconductor labels (5.75ms)
+✔ Formulation keeps stable identity across immutable structured revisions (0.55425ms)
+✔ historical and future Runs pin exact independent Formulation revisions (0.255875ms)
+✔ RawMaterial Formulation Specimen and Measurement remain distinct contracts (0.223792ms)
+✔ legacy semiconductor planning normalizes once into the Subject contract (0.679375ms)
+✔ new reusable planning and measurement contracts contain no legacy wafer keys (2.591167ms)
+✔ Analysis v1 projects authoritative Measurement references without creating a value store (2.453167ms)
+✔ one Analysis projection supports Wafer and Specimen SubjectRef data (0.669542ms)
+✔ PHOTO CMP and Material use the same name-agnostic Analysis component (1.25775ms)
+✔ Analysis keeps missing distinct from zero and excluded observations traceable (0.794416ms)
+✔ representative Analysis rows retain exact existing summary provenance (0.279166ms)
+✔ Run-prefiltered and Study multi-Run Analysis contexts resolve correctly (1.622958ms)
+✔ Saved Analysis View stores source refs and configuration without copied values (5.809125ms)
+✔ Analysis v1 introduces no automatic scientific judgment or lifecycle mutation (1.823625ms)
+✔ E2E lifecycle deep links restore the requested Run stage (0.722375ms)
+✔ created next Run exposes a direct Plan continuation (3.889541ms)
+✔ E2E context links and Material workspace context remain explicit (1.58875ms)
+✔ fresh Run starts with Plan and no downstream fixture records (3.970042ms)
+✔ Actual execution can be authored against a fresh Run (6.110917ms)
+✔ Actual authoring preserves the immutable Plan snapshot (5.136458ms)
+✔ Actual override remains execution evidence and never becomes VARIED intent (11.976042ms)
+✔ fresh Measurement creates MeasurementExecution Dataset and manual Value (4.739167ms)
+✔ Subject-level Material measurement requires no Site (5.764875ms)
+✔ Semiconductor manual measurement retains explicit Site and coordinates (4.849291ms)
+✔ newly authored Measurement is immediately consumable by Analysis (6.111125ms)
+✔ Engineer Judgment is manually authored against the exact summary (4.379208ms)
+✔ Decision and scientific NextAction can be authored manually (5.36275ms)
+✔ Next Run preview uses the authored source Run (5.185875ms)
+✔ created Next Run is an independent complete snapshot (4.681375ms)
+✔ Material fresh lifecycle completes through Next Run without Site or MES (9.013292ms)
+✔ Semiconductor fresh lifecycle completes through Next Run with manual acquisition (4.5915ms)
+✔ Run repository preserves committed authoring outside UI component state (5.131375ms)
+✔ repository boundary architecture guards feature UI from browser persistence (2.612083ms)
+✔ browser composition satisfies owner repository ports and shares one configuration source (0.210625ms)
+✔ application services run against alternate in-memory adapters (5.207209ms)
+✔ Measurement repository queries independently by Run Dataset Parameter Subject and Site (2.888542ms)
+✔ generic authoring boundary contains no DTS PHOTO CMP or Material branching (1.506917ms)
+✔ Saved Analysis repository persists exact refs and configuration without values (4.857458ms)
+✔ fresh authored Measurement Saved View reopens exact original Dataset refs (5.091792ms)
+✔ unavailable Saved View refs remain unresolved and never select replacements (4.778458ms)
+✔ Analysis URL carries lightweight navigation state and Saved View identity (1.122167ms)
+✔ user-visible Series terminology is normalized to Study while internal compatibility remains (1.359791ms)
+✔ Grid Plan edits preserve exact refs, independent FIXED intent and full source snapshot (9.864334ms)
+✔ Home calendar clips recorded intervals to UTC month without inventing duration (0.444792ms)
+✔ Home calendar empty authorized projection stays empty and labels recorded activity (57.244333ms)
+✔ Engineering Grid restores stored scope and manual focus without changing the route (1.013709ms)
+✔ Engineering Grid branching participation rejects nonparticipant edits and preserves rejoin (9.354958ms)
+✔ Engineering Grid renders nonparticipation separately from an empty participating value (36.140875ms)
+✔ Final Plan presentation retains hierarchy and subject editors with a closed Inspector (26.710458ms)
+✔ Evaluation FINAL primary action cannot save a missing result (5.83225ms)
+✔ Actual FINAL retains operation hierarchy and keeps authoring and Inspector closed initially (65.678459ms)
+✔ Measurement FINAL retains evidence and exposes the record panel without writing at render (10.095709ms)
+✔ Analysis FINAL uses one distinct Table Line Bar Scatter selector and defaults to Table (15.297375ms)
+✔ Analysis FINAL chart retains observation values and separates parameter panels (7.46575ms)
+✔ All lifecycle Inspector close controls render an accessible action in both locales (1.833417ms)
+ℹ tests 139
+ℹ suites 0
+ℹ pass 139
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1946.896833
+✔ PostgreSQL slice hydrates exact configuration and creates read-back Run snapshots for Wafer and Specimen (16481.871875ms)
+✔ Create Run idempotency, safe allocation, optimistic conflict, and rollback are persisted (24538.627042ms)
+✔ PostgreSQL Run survives adapter disposal and database reconnection (9007.290042ms)
+✔ Phase 2.1 package lineage activation invariant A–D and PHOTO/CMP coexistence (7953.559458ms)
+✔ Production Run contract: concurrent allocation, historical pins, retry and mid-write rollback (13496.34075ms)
+✔ Execution: shared repository contracts, Plan immutability, persisted retries, stale conflict, atomic rollback (10446.545708ms)
+✔ Measurement: raw grain, provenance, SQL queries, Analysis, validity, idempotency, rollback and bounded volume (6501.107916ms)
+✔ Reasoning: Evaluation/Decision/NextAction exact sources, contracts, retries, concurrency and rollback (8918.293209ms)
+✔ Next Run: full snapshot, source independence, persisted retries, concurrency, rollback and navigation (6728.836208ms)
+✔ PostgreSQL Saved Analysis persists exact configuration, concurrency, retries, missing refs and atomic rollback (3857.916833ms)
+✔ Configuration + Study authoring: exact revisions, activation, persisted defaults, concurrency, rollback and historical Runs (3549.070708ms)
+✔ Plan authoring: mutable full snapshot, evidence lock, concurrency, retry, rollback and independent sources (4422.318375ms)
+✔ Freeze blockers: explicit new-package readiness, four persisted creation sources, full Wafer/Specimen lifecycle (7386.839667ms)
+✔ Authorization: trusted identity, SQL scope, command denial and frozen locks (3783.706417ms)
+✔ Scientific Authorization: persona writes, source intersection and trusted actors (4550.156ms)
+✔ Configuration Authorization: scoped governance, direct API denial and historical pins (5001.049292ms)
+✔ Configuration permissions: scoped server projection disables authoring and safely renders empty discovery (52.371708ms)
+✔ Saved Analysis Authorization: ownership, sharing ceilings, all-source intersection and revocation (5302.758ms)
+✔ Saved Analysis sharing UI uses server permissions and explains source intersection (3.073833ms)
+✔ Dashboard Authorization: scoped policy, search, aggregate leakage, calendar, organization and generic evidence (4458.624917ms)
+✔ Production Home uses scoped projections without fixture counts or names (14.145208ms)
+✔ Study creation: explicit scoped grants, exact references, atomic writes and authoritative read-back (2587.272667ms)
+✔ Study bootstrap: generic first Run and initial reasoning authorization/provenance (10243.736917ms)
+✔ Explicit scientific authorization: responsibility separation, revocation and transition inventory (2964.019958ms)
+✔ Material usage: authoritative assignments, exact refs, permission-scoped search/count/page and no writes (3216.192291ms)
+✔ Run criteria: immutable revisions, exact adoption, optional continuation, replay and explicit authority (2724.640667ms)
+✔ PostgreSQL Group vertical slice preserves explicit allocations, inheritance, warnings and Plan lock (3500.786208ms)
+✔ QA03 same-label Parameter identities are rejected atomically at authoritative Run boundaries (2474.909541ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 175501.706416

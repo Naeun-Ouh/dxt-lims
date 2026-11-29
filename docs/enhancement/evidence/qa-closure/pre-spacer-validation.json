@@ -1,0 +1,101 @@
+{
+  "productCommit": "7f553b0b697e5a5d71e0ad5d242bae02f752b422",
+  "checks": [
+    {
+      "name": "regression",
+      "exitCode": 0,
+      "elapsedMs": 199359,
+      "log": "tmp/qa-final-regression.log",
+      "tests": 408,
+      "pass": 408,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "native-full",
+      "exitCode": 0,
+      "elapsedMs": 23143,
+      "log": "tmp/qa-final-native-full.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "native-postgres-stable-plan-native",
+      "exitCode": 0,
+      "elapsedMs": 3103,
+      "log": "tmp/qa-final-native-postgres-stable-plan-native.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "native-recipe-source-native",
+      "exitCode": 0,
+      "elapsedMs": 2939,
+      "log": "tmp/qa-final-native-recipe-source-native.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "native-run-judgment-native",
+      "exitCode": 0,
+      "elapsedMs": 2716,
+      "log": "tmp/qa-final-native-run-judgment-native.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "native-postgres-sample-runtime",
+      "exitCode": 0,
+      "elapsedMs": 3792,
+      "log": "tmp/qa-final-native-postgres-sample-runtime.log",
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "native-migration-runner-native",
+      "exitCode": 0,
+      "elapsedMs": 2382,
+      "log": "tmp/qa-final-native-migration-runner-native.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "native-parameter-identity-native",
+      "exitCode": 0,
+      "elapsedMs": 2061,
+      "log": "tmp/qa-final-native-parameter-identity-native.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "native-operation-matrix-native",
+      "exitCode": 0,
+      "elapsedMs": 3528,
+      "log": "tmp/qa-final-native-operation-matrix-native.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    }
+  ],
+  "static": {
+    "typescript": 0,
+    "changedFileLint": 0,
+    "postgresBuild": 0,
+    "diffCheck": 0
+  }
+}

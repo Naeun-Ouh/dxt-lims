@@ -1,0 +1,133 @@
+{
+  "recordedAt": "2026-11-29T12:26:28.333840+00:00",
+  "productCommit": "1152c7cb6dd6fc8419af4b157eb604deb59ed864",
+  "humanAcceptance": "NOT RUN",
+  "checks": [
+    {
+      "name": "regression",
+      "exitCode": 0,
+      "elapsedMs": 195183,
+      "log": "qa-final-regression.log",
+      "tests": 408,
+      "pass": 408,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "native-full",
+      "exitCode": 0,
+      "elapsedMs": 22574,
+      "log": "qa-final-native-full.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "native-postgres-stable-plan-native",
+      "exitCode": 0,
+      "elapsedMs": 3828,
+      "log": "qa-final-native-postgres-stable-plan-native.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "native-recipe-source-native",
+      "exitCode": 0,
+      "elapsedMs": 2814,
+      "log": "qa-final-native-recipe-source-native.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "native-run-judgment-native",
+      "exitCode": 0,
+      "elapsedMs": 2493,
+      "log": "qa-final-native-run-judgment-native.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "native-postgres-sample-runtime",
+      "exitCode": 0,
+      "elapsedMs": 3121,
+      "log": "qa-final-native-postgres-sample-runtime.log",
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "native-migration-runner-native",
+      "exitCode": 0,
+      "elapsedMs": 2238,
+      "log": "qa-final-native-migration-runner-native.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "native-parameter-identity-native",
+      "exitCode": 0,
+      "elapsedMs": 2798,
+      "log": "qa-final-native-parameter-identity-native.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "native-operation-matrix-native",
+      "exitCode": 0,
+      "elapsedMs": 3347,
+      "log": "qa-final-native-operation-matrix-native.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    }
+  ],
+  "fullRegression": {
+    "tests": 408,
+    "pass": 408,
+    "fail": 0,
+    "skipped": 0
+  },
+  "nativePostgres": {
+    "tests": 22,
+    "pass": 22,
+    "fail": 0,
+    "skipped": 0
+  },
+  "static": {
+    "typescript": 0,
+    "changedFileLint": 0,
+    "postgresBuild": 0,
+    "diffCheck": 0
+  },
+  "buildProfile": "DXT_REPOSITORY=postgres",
+  "typecheckConfig": {
+    "extends": "tsconfig.json",
+    "incremental": false,
+    "exclude": [
+      "node_modules",
+      "tmp"
+    ]
+  },
+  "sourceChangesAfterChecks": [],
+  "commands": {
+    "regression": "node tests/run.mjs",
+    "nativeFull": "node tests/run-postgres-native.mjs",
+    "nativeFocused": "Bundle each native test with esbuild platform=node/format=esm/packages=external, then node --test; DXT_POSTGRES_BIN and DXT_TEST_POSTGRES_BIN point to PostgreSQL18.7",
+    "lint": "oxlint on JS/TS files changed since a7c28c1",
+    "build": "DXT_REPOSITORY=postgres npm run build"
+  },
+  "logFormatting": "Build log trailing alignment padding removed; content and exit result unchanged."
+}

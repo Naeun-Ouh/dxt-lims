@@ -1,0 +1,151 @@
+{
+  "label": "AGENT SYNTHETIC RETROSPECTIVE TEST ONLY — NOT REAL SCIENTIFIC EVENT",
+  "humanAcceptance": "NOT RUN",
+  "slug": "agent-qa05-cmp-retrospective",
+  "runId": "run-22824dbc-d91a-434a-8d36-24c1f9264900-1",
+  "runNumber": 1,
+  "packageVersionId": "config-package-cmp-v1",
+  "planRoute": "/series/agent-qa05-cmp-retrospective/runs/1/engineering-grid?view=plan",
+  "actualRoute": "/series/agent-qa05-cmp-retrospective/runs/1/engineering-grid?view=actual",
+  "testDay": "2026-11-29T00:00:00Z",
+  "command": {
+    "id": "agent-qa05-retrospective-synthetic",
+    "operationId": "run-22824dbc-d91a-434a-8d36-24c1f9264900-1-step-1",
+    "subjectId": "AGENT-CMP-W01",
+    "status": "COMPLETED",
+    "startedAt": "2026-10-01T01:00:00Z",
+    "endedAt": "2026-10-01T01:30:00Z",
+    "actualOverrides": {}
+  },
+  "readback": {
+    "version": 1,
+    "records": [
+      {
+        "event": {
+          "id": "agent-qa05-retrospective-synthetic:execution",
+          "experimentRunId": "run-22824dbc-d91a-434a-8d36-24c1f9264900-1",
+          "processStepId": "run-22824dbc-d91a-434a-8d36-24c1f9264900-1-step-1",
+          "plannedExecutionItemId": "planned:run-22824dbc-d91a-434a-8d36-24c1f9264900-1:AGENT-CMP-W01:run-22824dbc-d91a-434a-8d36-24c1f9264900-1-step-1",
+          "observedOperation": "M2 CU CMP",
+          "observedRecipe": "CU-R07",
+          "equipment": "equipment-cmp-01-r1",
+          "startedAt": "2026-10-01T01:00:00Z",
+          "endedAt": "2026-10-01T01:30:00Z",
+          "executionStatus": "COMPLETED",
+          "sourceSystem": "DXT Manual",
+          "sourceRecordReference": "agent-qa05-retrospective-synthetic:manual"
+        },
+        "resolvedSubjectId": "AGENT-CMP-W01",
+        "observedValues": [
+          {
+            "definitionId": "condition-pressure-v1",
+            "value": "3.0 psi"
+          },
+          {
+            "definitionId": "condition-slurry-v1",
+            "value": "A"
+          },
+          {
+            "definitionId": "condition-disk-v1",
+            "value": "D1"
+          },
+          {
+            "definitionId": "resource-pad-ic1000-r1",
+            "value": "A"
+          },
+          {
+            "definitionId": "condition-material-v1",
+            "value": "D035 Rev.2"
+          },
+          {
+            "definitionId": "condition-platen-v1",
+            "value": "90"
+          },
+          {
+            "definitionId": "condition-flow-v1",
+            "value": "200"
+          }
+        ],
+        "retrievedAt": "2026-10-01T01:30:00Z"
+      }
+    ]
+  },
+  "lockedReason": "Plan locked after execution evidence was recorded.",
+  "unchangedPlanHash": "09ebf6ea2d10b6428e978f3aed445a6be84557c24e873f7c1c27d5e8b4d7e641",
+  "immutableEvidenceRejection": true,
+  "executionRows": [
+    {
+      "execution_event_id": "319b7c49-8ad5-4a22-a439-4506db407159",
+      "event_domain_id": "agent-qa05-retrospective-synthetic:execution",
+      "run_id": "1d94cc12-d084-4156-95b4-a7429e297ae0",
+      "run_subject_id": "e6d87df7-909a-46eb-9cfa-c676809f4914",
+      "run_operation_id": "550f42af-1e65-4959-8a48-f9bc4cdf1d0d",
+      "planned_execution_item_id": "planned:run-22824dbc-d91a-434a-8d36-24c1f9264900-1:AGENT-CMP-W01:run-22824dbc-d91a-434a-8d36-24c1f9264900-1-step-1",
+      "observed_operation": "M2 CU CMP",
+      "observed_recipe": "CU-R07",
+      "equipment": "equipment-cmp-01-r1",
+      "started_at": "2026-10-01T01:00:00Z",
+      "ended_at": "2026-10-01T01:30:00Z",
+      "execution_status": "COMPLETED",
+      "source_system": "DXT Manual",
+      "source_record_reference": "agent-qa05-retrospective-synthetic:manual",
+      "retrieved_at": "2026-10-01T01:30:00Z",
+      "identity_context": null,
+      "identity_context_present": false
+    }
+  ],
+  "executionSchemaColumns": [
+    {
+      "column_name": "execution_event_id"
+    },
+    {
+      "column_name": "event_domain_id"
+    },
+    {
+      "column_name": "run_id"
+    },
+    {
+      "column_name": "run_subject_id"
+    },
+    {
+      "column_name": "run_operation_id"
+    },
+    {
+      "column_name": "planned_execution_item_id"
+    },
+    {
+      "column_name": "observed_operation"
+    },
+    {
+      "column_name": "observed_recipe"
+    },
+    {
+      "column_name": "equipment"
+    },
+    {
+      "column_name": "started_at"
+    },
+    {
+      "column_name": "ended_at"
+    },
+    {
+      "column_name": "execution_status"
+    },
+    {
+      "column_name": "source_system"
+    },
+    {
+      "column_name": "source_record_reference"
+    },
+    {
+      "column_name": "retrieved_at"
+    },
+    {
+      "column_name": "identity_context"
+    },
+    {
+      "column_name": "identity_context_present"
+    }
+  ],
+  "limitation": "Existing model stores event time, source system/reference and retrievedAt. Manual retrievedAt equals event end time; no new server entry-time/actor provenance was added. Agent enteredAt here is test evidence, not a domain persisted audit field."
+}

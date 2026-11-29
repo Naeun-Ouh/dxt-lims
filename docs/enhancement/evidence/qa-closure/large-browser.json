@@ -1,0 +1,102 @@
+{
+  "productCommit": "7f553b0b697e5a5d71e0ad5d242bae02f752b422",
+  "humanAcceptance": "NOT RUN",
+  "observations": [
+    {
+      "bodyRows": 40,
+      "expandButtons": 39,
+      "headers": 31,
+      "scrollContainers": [
+        {
+          "className": "engineering-grid-viewport",
+          "clientHeight": 565,
+          "clientWidth": 1250,
+          "scrollHeight": 1064,
+          "scrollWidth": 2540
+        }
+      ],
+      "stage": "initial-collapsed",
+      "url": "http://127.0.0.1:56635/series/agent-integration-wafer/runs/3/engineering-grid?view=plan"
+    },
+    {
+      "activeLabel": "Focus AGENT-W02",
+      "activeValue": "5",
+      "stage": "keyboard-tab"
+    },
+    {
+      "lastHeader": {
+        "bottom": 174,
+        "height": 24,
+        "left": 890,
+        "right": 970,
+        "top": 150,
+        "width": 80,
+        "x": 890,
+        "y": 150
+      },
+      "scrollLeft": 1570,
+      "selected": "AGENT-W25",
+      "skipCell": "\uacc4\ud68d Skip",
+      "stage": "subject25-jump",
+      "unassignedCell": "Group \ubbf8\ud560\ub2f9"
+    },
+    {
+      "page": "\uc774\uc804 \ud398\uc774\uc9c051\u2013100 / 1200\ub2e4\uc74c \ud398\uc774\uc9c0",
+      "rowHeaders": [
+        "\u25b8 ExposureSplit \uc124\uacc4 \u00b7 4 Group",
+        "\u25b8 ExposureSplit \uc124\uacc4 \u00b7 4 Group"
+      ],
+      "stage": "large-draft-next-page",
+      "tables": [
+        {
+          "columns": 3,
+          "rows": 25
+        },
+        {
+          "columns": 33,
+          "rows": 50
+        }
+      ]
+    },
+    {
+      "firstOperation": "210\u25b8Exposureequipment-exp-01-r1module-exposure-r123/25 \uacf5\uc815 \uc801\uc6a9\u2014\u2014BaseSplit 1Split 2",
+      "lastOperation": "590\u25b8Exposureequipment-exp-01-r1module-exposure-r123/25 \uacf5\uc815 \uc801\uc6a9\u2014\u2014BaseSplit 1Split 2Split 3Bas",
+      "rows": 41,
+      "scrollHeight": 31224,
+      "scrollTop": 742,
+      "spacers": [
+        {
+          "inline": "520px",
+          "rendered": "520px"
+        },
+        {
+          "inline": "29666px",
+          "rendered": "29666px"
+        }
+      ],
+      "stage": "final-plan-keyboard-attempt-before-focusing-viewport",
+      "url": "http://127.0.0.1:56850/series/agent-integration-wafer/runs/5/engineering-grid?view=plan"
+    },
+    {
+      "lastOperation": "12000\u25b8Exposureequipment-exp-01-r1module-exposure-r123/25 \uacf5\uc815 \uc801\uc6a9\u2014\u2014BaseSplit 1Split 2Split 3B",
+      "rows": 30,
+      "scrollHeight": 31224,
+      "scrollTop": 30659,
+      "spacers": [
+        {
+          "inline": "30446px",
+          "rendered": "30446px"
+        }
+      ],
+      "stage": "final-plan-operation1200",
+      "url": "http://127.0.0.1:56850/series/agent-integration-wafer/runs/5/engineering-grid?view=plan"
+    }
+  ],
+  "finalProductCommit": "1152c7cb6dd6fc8419af4b157eb604deb59ed864",
+  "limits": [
+    "Subject25 bottom selectOption tool timeout; earlier Subject25 jump passed on7f553b0",
+    "Cold Vite compile navigation timeout; page subsequently rendered",
+    "No Human usability acceptance",
+    "No saving or edits during large-grid browser inspection"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "humanAcceptance": "NOT RUN",
+  "productCommit": "81a3a2118f4943b9e3e0f42d71288ed84235be41",
+  "recordedAt": "2026-11-29T12:08:48.231796+00:00",
+  "servers": [
+    {
+      "port": 55076,
+      "filesCompared": 316,
+      "changedFiles": []
+    },
+    {
+      "port": 55079,
+      "filesCompared": 316,
+      "changedFiles": []
+    },
+    {
+      "port": 55080,
+      "filesCompared": 316,
+      "changedFiles": []
+    }
+  ],
+  "dataStatement": "No Human DB queried or written; no participant browser navigation. This verifies application files only.",
+  "finalFileComparisonAt": "2026-11-29T12:26:05.439796+00:00",
+  "finalFileComparison": [
+    {
+      "port": 55076,
+      "filesCompared": 320,
+      "changedFiles": []
+    },
+    {
+      "port": 55079,
+      "filesCompared": 320,
+      "changedFiles": []
+    },
+    {
+      "port": 55080,
+      "filesCompared": 320,
+      "changedFiles": []
+    }
+  ]
+}

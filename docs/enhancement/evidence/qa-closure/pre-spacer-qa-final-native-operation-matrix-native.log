@@ -1,0 +1,10 @@
+30,000 desired pairs: hashed membership verified; historical and current Run scope tested.
+✔ native PostgreSQL 18 synchronizes a 1200 × 25 matrix without rescanning desired pairs (3298.436958ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3399.393417

@@ -1,0 +1,36 @@
+{
+  "baseline": "a7c28c18e333d852e57a35c05690fe155cdb67d8",
+  "label": "AGENT AUTOMATED REGRESSION; NOT HUMAN ACCEPTANCE",
+  "environment": "Each run starts and removes a new disposable native PostgreSQL 18 cluster; no external DATABASE_URL or existing UAT data",
+  "baselineReproduction": {
+    "module": "src/infrastructure/postgres/postgres-reasoning-repositories.ts from baseline git object, substituted only in temporary esbuild bundle",
+    "tests": 1,
+    "pass": 0,
+    "fail": 1,
+    "expectedFailure": "Exact configured Next Action is available without any Study/Run criteria",
+    "log": "✖ Run judgment Native PostgreSQL: criteria-free and optional Evaluation with preserved history/permissions (2507.800708ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3109.23375\n\n✖ failing tests:\n\ntest at tmp/qa08-baseline-repro-bundle.mjs:11449:6\n✖ Run judgment Native PostgreSQL: criteria-free and optional Evaluation with preserved history/permissions (2507.800708ms)\n  AssertionError [ERR_ASSERTION]: Exact configured Next Action is available without any Study/Run criteria\n      at criteriaFreeNextActionContract (file:///Users/naeunouh/Documents/ChatGPT/LIMS/tmp/workstreams/phase1-enhancement/tmp/qa08-baseline-repro-bundle.mjs:11405:13)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async TestContext.<anonymous> (file:///Users/naeunouh/Documents/ChatGPT/LIMS/tmp/workstreams/phase1-enhancement/tmp/qa08-baseline-repro-bundle.mjs:11476:5)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n"
+  },
+  "fixedValidation": {
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "skipped": 0,
+    "log": "dts-improvement: zero Study/Run criteria, pinned Next Action, denied grant/unknown choice, judgment/readback/Next Run, unchanged source PASS\nadhesion-material-optimization: unconfigured Next Action remains empty, no fabricated criteria PASS\ndts-improvement: no Criteria/result/Evaluation/reason, exact readback, history, CAS, retry, revoked/no actor, criteria adoption, existing NextAction, both-basis admin/revoked/cross-org denial, simultaneous CAS PASS\nadhesion-material-optimization: no Criteria/result/Evaluation/reason, exact readback, history, CAS, retry, revoked/no actor, criteria adoption, existing NextAction, both-basis admin/revoked/cross-org denial, simultaneous CAS PASS\n✔ Run judgment Native PostgreSQL: criteria-free and optional Evaluation with preserved history/permissions (2763.939333ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2991.850125\n"
+  },
+  "sourceHashes": {
+    "src/infrastructure/postgres/run-criteria.ts": "f0eecce97aaf886362f84d4a4e548de68cb1e5855d4c5a5454680bb6ac7ef95f",
+    "src/infrastructure/postgres/postgres-reasoning-repositories.ts": "202c0d7c7aba0ef389c34d422358842c73089d0434958b53af6bf130a8a49e1b",
+    "tests/postgres-criteria-free-next-action-contract.ts": "fa06b7a3068d4c17b4a3fe9909f62bb67841c6039b12a24efeb58a312c2b4666",
+    "tests/run-judgment-native.test.ts": "ba77203e47fd8e62f4aaa0a3f778d04743b50b65545b49f2d577cec5b7a2a7ed"
+  },
+  "coverage": [
+    "Photo: zero criteria throughout load → Decision + pinned Next Action → Next Run → reload",
+    "No fabricated criteria, Target or missing package actions",
+    "Source Run snapshot unchanged",
+    "Revoked AUTHOR_NEXT_ACTION rejects; unknown action rejects",
+    "Material unconfigured package returns empty choices",
+    "Existing Run-only and criteria-backed Wafer/Specimen judgment contract retained: history, CAS, concurrent CAS, admin/revoked/cross-org denial"
+  ],
+  "humanAcceptance": "NOT RUN",
+  "scope": "No schema, domain, authorization, live grant or Human server change"
+}

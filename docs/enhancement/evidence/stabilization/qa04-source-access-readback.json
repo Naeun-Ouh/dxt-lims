@@ -1,0 +1,126 @@
+{
+  "label": "AGENT TEST ONLY",
+  "databasePort": 55438,
+  "recordedAt": "2026-11-29T11:55:42.899Z",
+  "existingPermissionsModified": false,
+  "newAgentPrincipal": "agent-integration-sample-denied",
+  "newAgentStudyReadGrantsOnly": true,
+  "sampleGrantAdded": false,
+  "humanDataTouched": false,
+  "writerBindings": [
+    {
+      "id": "066236de-4a3b-4665-8b07-63fe2e0cdff8",
+      "operationId": "agent-stabilization-source-groups-operation-1",
+      "groupId": "agent-stabilization-source-groups-operation-1-split-2",
+      "subjectId": null,
+      "recipeRevisionId": "recipe-exp-r01-r1",
+      "parameterRevisionId": "condition-material-v1",
+      "state": "CLEAR",
+      "sampleRevisionId": null
+    },
+    {
+      "id": "7014e7f8-5ca5-4b26-8b73-6be04ae89385",
+      "operationId": "agent-stabilization-source-groups-operation-1",
+      "groupId": null,
+      "subjectId": "AGENT-W02",
+      "recipeRevisionId": "recipe-exp-r01-r1",
+      "parameterRevisionId": "condition-material-v1",
+      "state": "CLEAR",
+      "sampleRevisionId": null
+    },
+    {
+      "id": "896d173f-5ef1-4427-bef1-5a4e0280403e",
+      "operationId": "agent-stabilization-source-groups-operation-1",
+      "groupId": "agent-stabilization-source-groups-operation-1-split-1",
+      "subjectId": null,
+      "recipeRevisionId": "recipe-exp-r01-r1",
+      "parameterRevisionId": "condition-material-v1",
+      "state": "CLEAR",
+      "sampleRevisionId": null
+    },
+    {
+      "id": "add4fa43-5b12-4ed0-92cd-744571f707b5",
+      "operationId": "agent-stabilization-source-groups-operation-1",
+      "groupId": null,
+      "subjectId": null,
+      "recipeRevisionId": "recipe-exp-r01-r1",
+      "parameterRevisionId": "condition-material-v1",
+      "state": "SELECTED",
+      "sampleRevisionId": "agent-stabilization-source-r1"
+    }
+  ],
+  "viewerPlan": {
+    "ok": true,
+    "recipeSourceBindings": [
+      {
+        "id": "066236de-4a3b-4665-8b07-63fe2e0cdff8",
+        "operationId": "agent-stabilization-source-groups-operation-1",
+        "groupId": "agent-stabilization-source-groups-operation-1-split-2",
+        "subjectId": null,
+        "recipeRevisionId": "recipe-exp-r01-r1",
+        "parameterRevisionId": "condition-material-v1",
+        "state": "CLEAR",
+        "sampleRevisionId": null
+      },
+      {
+        "id": "7014e7f8-5ca5-4b26-8b73-6be04ae89385",
+        "operationId": "agent-stabilization-source-groups-operation-1",
+        "groupId": null,
+        "subjectId": "AGENT-W02",
+        "recipeRevisionId": "recipe-exp-r01-r1",
+        "parameterRevisionId": "condition-material-v1",
+        "state": "CLEAR",
+        "sampleRevisionId": null
+      },
+      {
+        "id": "896d173f-5ef1-4427-bef1-5a4e0280403e",
+        "operationId": "agent-stabilization-source-groups-operation-1",
+        "groupId": "agent-stabilization-source-groups-operation-1-split-1",
+        "subjectId": null,
+        "recipeRevisionId": "recipe-exp-r01-r1",
+        "parameterRevisionId": "condition-material-v1",
+        "state": "CLEAR",
+        "sampleRevisionId": null
+      },
+      {
+        "id": "add4fa43-5b12-4ed0-92cd-744571f707b5",
+        "operationId": "agent-stabilization-source-groups-operation-1",
+        "groupId": null,
+        "subjectId": null,
+        "recipeRevisionId": "recipe-exp-r01-r1",
+        "parameterRevisionId": "condition-material-v1",
+        "state": "SELECTED",
+        "sampleRevisionId": null,
+        "sampleAccessDenied": true
+      }
+    ]
+  },
+  "viewerSample": {
+    "ok": false,
+    "code": "NOT_FOUND",
+    "message": "Sample unavailable or access denied."
+  },
+  "originals": [
+    {
+      "runNumber": 3,
+      "sourceBindingsUnchanged": true
+    }
+  ],
+  "viewerRoute": "http://127.0.0.1:56178/series/agent-integration-wafer/runs/4/engineering-grid?view=plan",
+  "httpChecks": [
+    {
+      "path": "/api/repository",
+      "operation": "run.created",
+      "status": 200,
+      "commonBindingSelectedButSampleRevisionRedacted": true,
+      "sampleAccessDenied": true
+    },
+    {
+      "path": "/api/samples",
+      "operation": "selection",
+      "status": 404,
+      "code": "NOT_FOUND"
+    }
+  ],
+  "preservationScope": "Source bindings of the existing large Wafer Run3 were compared to the fixture baseline. This report does not claim a whole-database before/after hash for unrelated records."
+}
