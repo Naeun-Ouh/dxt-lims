@@ -1,3 +1,5 @@
+import { SampleSelectionDetail } from '@/src/features/samples/selection-detail';
+import { sampleText } from '@/src/shared/i18n/sample-messages';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -164,5 +166,34 @@ void test('KO and EN revision form expose source, next number, original data and
     assert.match(html, /SAMPLE-001/);
     assert.match(html, /false/);
     assert.doesNotMatch(html, /readonly=""/);
+  }
+});
+
+void test('unlinked Source selection is not access denial; only explicit denial masks an empty revision', () => {
+  for (const locale of ['ko', 'en'] as const) {
+    const renderSelection = (revisionId?: string | null, denied?: boolean) =>
+      renderToStaticMarkup(
+        <LocaleProvider initialLocale={locale} persist={false}>
+          <SampleSelectionDetail revisionId={revisionId} denied={denied} />
+        </LocaleProvider>,
+      );
+    for (const revisionId of [null, undefined, '']) {
+      assert.equal(
+        renderSelection(revisionId),
+        `<span>${sampleText(locale, 'unlinked')}</span>`,
+      );
+      assert.equal(
+        renderSelection(revisionId, true),
+        `<span>${sampleText(locale, 'denied')}</span>`,
+      );
+    }
+    assert.equal(
+      renderSelection('exact-revision-id'),
+      `<span>${sampleText(locale, 'loading')}</span>`,
+    );
+    assert.equal(
+      renderSelection('exact-revision-id', true),
+      `<span>${sampleText(locale, 'denied')}</span>`,
+    );
   }
 });

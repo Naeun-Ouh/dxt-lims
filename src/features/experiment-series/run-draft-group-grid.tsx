@@ -178,9 +178,17 @@ export function RunDraftGroupGrid({
           className="draft-matrix-scroll"
         >
           <table
-            className="dxt-grid draft-matrix with-attributes"
-            style={{ minWidth: 850 + draft.subjects.length * 120 }}
+            className="dxt-grid draft-matrix draft-group-matrix with-attributes"
+            style={{ width: 750 + draft.subjects.length * 120, minWidth: 750 + draft.subjects.length * 120 }}
           >
+            <colgroup>
+              {[44, 44, 166, 90, 80, 90, 80, 156].map((width, index) => (
+                <col key={`reference-${index}`} style={{ width }} />
+              ))}
+              {draft.subjects.map((subject) => (
+                <col key={subject.id} style={{ width: 120 }} />
+              ))}
+            </colgroup>
             <thead>
               <tr>
                 <th>{g('focus')}</th>
