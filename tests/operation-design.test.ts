@@ -89,3 +89,31 @@ void test('Missing V2 Plan rows stay editable and value-only Subject edits retai
  const missingRows=projectEngineeringGridRows(missingModel,operations,new Set(operations.map(o=>o.id)));assert.ok(missingRows.some(r=>r.kind==='VARIABLE'));
  assert.ok(missingRows.filter(r=>r.kind==='VARIABLE').every(r=>r.assignment?.value===''));
 });
+
+void test('QA-09 expanded Grid resolves assignments once per Subject per projection and never reuses stale values',async()=>{
+ const {createExperimentWorkspace}=await import('@/src/features/run-registration/workspace-model');
+ const {projectEngineeringGridRows}=await import('@/src/features/run-registration/engineering-grid-model');
+ const p=plan(),base=createExperimentWorkspace(p,configurationRepository),source=base.operations.find(o=>o.role==='PROCESS')!;
+ const step=p.steps.find(s=>s.id===source.id)!;
+ const common=p.assignments.filter(a=>a.processStepId===source.id&&!a.subjectId);
+ assert.ok(common.length>0);
+ p.subjects=Array.from({length:25},(_,i)=>({id:`W${i+1}`,displayLabel:`W${i+1}`,type:'SPECIMEN' as const}));
+ p.steps=Array.from({length:1200},(_,i)=>({...step,id:`cache-op-${i}`}));
+ p.assignments=p.steps.flatMap(s=>common.map(a=>({...a,id:`${s.id}-${a.id}`,processStepId:s.id})));
+ p.subjectOperationIds=Object.fromEntries(p.subjects.map(s=>[s.id,p.steps.map(o=>o.id)]));
+ p.operationDesign=Object.fromEntries(p.steps.map(s=>[s.id,commonOperationDesign(p.subjects.map(s=>s.id))]));
+ let scans=0;
+ p.assignments=new Proxy(p.assignments,{get(target,key,receiver){if(key===Symbol.iterator)scans++;return Reflect.get(target,key,receiver);}});
+ const operations=p.steps.map((s,i)=>({...source,id:s.id,sourceOperationId:s.id,sequence:i+1}));
+ const model={...base,snapshot:p,subjects:p.subjects,operations};
+ const collapsed=projectEngineeringGridRows(model,operations,new Set());
+ assert.equal(collapsed.length,1200);assert.equal(scans,0);
+ const rows=projectEngineeringGridRows(model,operations,new Set(operations.map(o=>o.id)));
+ assert.ok(rows.length>1200);assert.equal(scans,25,'values and roles share one local resolution per Subject');
+ const edited=structuredClone({...p,assignments:Array.from(p.assignments)});
+ const item=edited.assignments[0];item.value='0';item.intentRole='VARIED';
+ const changed=projectEngineeringGridRows({...model,snapshot:edited},operations,new Set([operations[0].id]));
+ const row=changed.find(r=>r.assignment?.id===item.id)!;
+ assert.ok(row);assert.equal(row.values?.W1,'0');assert.equal(row.subjectRoles?.W1,'VARIED');
+ assert.notEqual(rows.find(r=>r.assignment?.id===item.id)?.values?.W1,'0','new projection is independent of the previous snapshot cache');
+});

@@ -262,9 +262,22 @@ export default function EngineeringGrid({
       )
       .map((operation) => ({ ...operation, sourceOperationId: operation.id }));
   }, [model, projection, viewFocus]);
-  const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set());
-  const initializedCollapse = useRef<string | null>(null);
-  useEffect(()=>{if(model.snapshot.conditionResolution==='GROUPS_V2'&&initializedCollapse.current!==model.snapshot.id){initializedCollapse.current=model.snapshot.id;setCollapsed(new Set(model.operations.map(o=>o.id)));}},[model.snapshot.id,model.snapshot.conditionResolution,model.operations]);
+  const collapseKey = `${model.snapshot.id}:${model.snapshot.conditionResolution ?? 'LEGACY'}`;
+  const defaultCollapsed = useMemo(
+    () => model.snapshot.conditionResolution === 'GROUPS_V2'
+      ? new Set(model.operations.map((operation) => operation.id))
+      : new Set<string>(),
+    [model.snapshot.conditionResolution, model.operations],
+  );
+  const [collapseState, setCollapseState] = useState(() => ({key: collapseKey, ids: defaultCollapsed}));
+  // A newly loaded Run must be collapsed before its first projection, not after
+  // an effect has already expanded thousands of conditions into Subject cells.
+  const collapsed = collapseState.key === collapseKey ? collapseState.ids : defaultCollapsed;
+  if (collapseState.key !== collapseKey) {
+    setCollapseState({key: collapseKey, ids: defaultCollapsed});
+  }
+  const setCollapsed = (update: (previous: Set<string>) => Set<string>) =>
+    setCollapseState((state) => ({key: collapseKey, ids: update(state.key === collapseKey ? state.ids : defaultCollapsed)}));
   const expanded = useMemo(
     () =>
       new Set(

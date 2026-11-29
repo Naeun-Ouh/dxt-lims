@@ -418,3 +418,32 @@ void test('QA-02 explicit transition survives the Plan projection/validation bou
   assert.deepEqual(legacy,before);
   assert.deepEqual(plan.assignments,legacy.assignments,'conversion does not replicate or erase conditions');
 });
+
+void test('QA-09 persisted 1200×25 Group Plan is collapsed on the first React render before effects', async () => {
+  const {default: EngineeringGrid} = await import('@/src/features/run-registration/engineering-grid');
+  const {DxtApplicationProvider} = await import('@/src/application/dxt-application-provider');
+  const {createExperimentWorkspace} = await import('@/src/features/run-registration/workspace-model');
+  const {materialRunPlanningSnapshot} = await import('@/src/features/material-rd/material-rd-scenario');
+  const {configurationRepository} = await import('@/src/mock/configuration-packages');
+  const snapshot = structuredClone(materialRunPlanningSnapshot);
+  snapshot.conditionResolution = 'GROUPS_V2';
+  const template = createExperimentWorkspace(snapshot,configurationRepository);
+  const operation = template.operations.find(o=>o.role==='PROCESS')!;
+  const step = snapshot.steps.find(s=>s.id===operation.id)!;
+  snapshot.subjects = Array.from({length:25},(_,i)=>({id:`W${i+1}`,displayLabel:`W${i+1}`,type:'SPECIMEN' as const}));
+  snapshot.steps = Array.from({length:1200},(_,i)=>({...step,id:`large-op-${i}`,sequence:i+1}));
+  const common = snapshot.assignments.filter(a=>a.processStepId===step.id&&!a.subjectId);
+  snapshot.assignments = snapshot.steps.flatMap(s=>common.map(a=>({...a,id:`${s.id}-${a.id}`,processStepId:s.id})));
+  snapshot.measurements = [];
+  snapshot.subjectOperationIds = Object.fromEntries(snapshot.subjects.map(s=>[s.id,snapshot.steps.map(o=>o.id)]));
+  snapshot.operationDesign = Object.fromEntries(snapshot.steps.map(s=>[s.id,commonOperationDesign(snapshot.subjects.map(s=>s.id))]));
+  let resolverScans = 0;
+  snapshot.assignments = new Proxy(snapshot.assignments,{get(target,key,receiver){if(key===Symbol.iterator)resolverScans++;return Reflect.get(target,key,receiver);}});
+  const model = {...template,snapshot,subjects:snapshot.subjects,scopeRanges:undefined,operations:snapshot.steps.map((s,i)=>({...operation,id:s.id,sequence:i+1}))};
+  const html = render(<DxtApplicationProvider><EngineeringGrid model={model} seriesSlug="agent-only" returnHref="/series/agent-only"/></DxtApplicationProvider>);
+  assert.equal(resolverScans,0,'collapsed initial render must not resolve every condition × Subject');
+  const renderedOperations=(html.match(/class="grid-operation-row"/g)??[]).length;
+  assert.ok(renderedOperations>0&&renderedOperations<=40,'the existing virtual window bounds rendered Operations');
+  assert.doesNotMatch(html,/class="grid-variable-row/,'effects do not run in SSR: the first render itself must be collapsed');
+  assert.match(html,/Expand /);
+});

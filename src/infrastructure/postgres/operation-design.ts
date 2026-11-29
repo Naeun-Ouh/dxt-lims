@@ -39,5 +39,11 @@ export async function syncOperationDesign(sql:SqlSession,runId:string,plan:RunPl
  await sql.query(`INSERT INTO run_subject_operation(run_id,run_subject_id,run_operation_id,plan_state,group_domain_id)
  SELECT $1,(x->>'subject')::uuid,(x->>'operation')::uuid,x->>'state',x->>'group' FROM jsonb_array_elements($2::jsonb) x
  ON CONFLICT(run_subject_id,run_operation_id) DO UPDATE SET plan_state=EXCLUDED.plan_state,group_domain_id=EXCLUDED.group_domain_id`,[runId,payload]);
- await sql.query(`DELETE FROM run_subject_operation l WHERE run_id=$1 AND NOT EXISTS(SELECT 1 FROM jsonb_array_elements($2::jsonb) x WHERE (x->>'subject')::uuid=l.run_subject_id AND (x->>'operation')::uuid=l.run_operation_id)`,[runId,payload]);
+ // The preceding INSERT enforces non-null UUID keys. Use uncorrelated membership so
+ // a newly inserted Run (estimated as one row before ANALYZE) does not rescan
+ // the full JSON matrix for every link through a nested-loop anti join.
+ await sql.query(`WITH desired AS MATERIALIZED (
+ SELECT subject,operation FROM jsonb_to_recordset($2::jsonb) AS x(subject uuid,operation uuid)
+ ) DELETE FROM run_subject_operation l WHERE l.run_id=$1
+ AND (l.run_subject_id,l.run_operation_id) NOT IN (SELECT subject,operation FROM desired)`,[runId,payload]);
 }

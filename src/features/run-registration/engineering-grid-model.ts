@@ -94,6 +94,17 @@ export function projectEngineeringGridRows(
   operations: GridOperation[],
   expanded: ReadonlySet<string>,
 ): EngineeringGridRow[] {
+  // A projection is tied to one immutable snapshot. Resolve once per Subject,
+  // lazily: collapsed Operations never scan assignments; no cache survives edits.
+  const subjects = new Map<string, Record<string, SetupAssignment>>();
+  const resolveSubject = (id: string) => {
+    let assignments = subjects.get(id);
+    if (!assignments) {
+      assignments = effectiveAssignments(model.snapshot, id);
+      subjects.set(id, assignments);
+    }
+    return assignments;
+  };
   return operations.flatMap((operation) => {
     const parent: EngineeringGridRow = {
       id: `${operation.id}:operation`,
@@ -134,7 +145,7 @@ export function projectEngineeringGridRows(
         const assignment = assignmentFor(model, operation, definition);
         const values =
           operation.id === operation.sourceOperationId
-            ? subjectValues(model, assignment)
+            ? subjectValues(model, assignment, resolveSubject)
             : Object.fromEntries(
                 model.subjects.map((subject) => [subject.id, assignment.value]),
               );
@@ -157,7 +168,7 @@ export function projectEngineeringGridRows(
                     )
                     .map((subject) => [
                       subject.id,
-                      effectiveAssignments(model.snapshot, subject.id)[
+                      resolveSubject(subject.id)[
                         `${operation.sourceOperationId}:${assignment.kind}:${assignment.label}`
                       ]?.intentRole ?? assignment.intentRole,
                     ]),
