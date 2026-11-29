@@ -15,6 +15,7 @@ import type { EngineerEvaluationRecord } from '@/src/features/run-registration/e
 import type { SqlDatabase, SqlSession } from './sql-database';
 import { referenceCatalogSchema } from '@/src/domain/reference';
 import { readReasoningContext } from './reasoning-context';
+import { readExactConfigurationCatalog } from './run-criteria';
 const canonical = (x: unknown): unknown =>
   Array.isArray(x)
     ? x.map(canonical)
@@ -128,6 +129,15 @@ async function runDecisionCatalog(sql: SqlSession, runId: string) {
      WHERE r.run_domain_id=$1 ORDER BY c.recorded_at NULLS FIRST,c.id`, [runId]);
   const catalog = referenceCatalogSchema.parse(Object.fromEntries(
     Object.keys(referenceCatalogSchema.shape).map((key) => [key, []])));
+  // A fresh Study may have no Criteria at all. Its pinned configuration, not a
+  // fabricated Target/context, supplies optional continuation choices.
+  if (!rows.rows.length && sql.trustedPrincipalId) {
+    const pin = (await sql.query<{ configuration_package_version_id: string }>(
+      'SELECT configuration_package_version_id FROM experiment_run WHERE run_domain_id=$1', [runId])).rows[0];
+    if (pin) catalog.nextActionTypes = (await readExactConfigurationCatalog(sql,
+      pin.configuration_package_version_id, sql.trustedPrincipalId)).nextActionTypes;
+    return catalog;
+  }
   const choices = new Map<string, typeof catalog.nextActionTypes[number]>();
   for (const row of rows.rows) for (const choice of row.payload.catalog.nextActionTypes) {
     const previous = choices.get(choice.id);

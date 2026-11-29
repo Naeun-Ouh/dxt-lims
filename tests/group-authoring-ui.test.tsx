@@ -1,3 +1,5 @@
+import { transitionOperationDesign, transitionSubjectIds } from '@/src/features/run-registration/operation-design-transition';
+import { applyOperationDesign, validateOperationDesign } from '@/src/features/run-registration/operation-design';
 import { operationGroupTitle, operationGroupLabel, operationGroupDescription } from '@/src/features/run-registration/operation-group-display';
 import { duplicateGroupBindings } from '@/src/features/run-registration/group-binding-edit';
 import {RunDraftSubjects} from '@/src/features/experiment-series/run-draft-subjects';
@@ -342,4 +344,77 @@ void test('QA-01 shared editor renders derived sequence and separate optional de
   assert.match(html,locale==='ko'?/Split 2 · 설명 \(선택 사항\)/:/Split 2 · Description \(optional\)/);
   assert.doesNotMatch(html,/Split 3/);
  }
+});
+
+
+void test('QA-02 legacy conversion cannot infer excluded Subjects as Unassigned, Common or Skip', () => {
+  const original = make();
+  const before = structuredClone(original);
+  for (const kind of ['BASE', 'SPLIT'] as const) {
+    const intent = {group: {id: 'new-group', kind, name: kind}};
+    assert.deepEqual(transitionSubjectIds(undefined, ['W01','W02'], ['W01'], intent), ['W02']);
+    assert.equal(transitionOperationDesign(undefined, ['W01','W02'], ['W01'], intent), null);
+    assert.equal(transitionOperationDesign(undefined, ['W01','W02'], ['W01'], intent, {W02: 'COMMON'}), null);
+    for (const state of ['SKIP','UNASSIGNED'] as const) {
+      const design = transitionOperationDesign(undefined, ['W01','W02'], ['W01'], intent, {W02: state})!;
+      assert.equal(design.allocations.W01.state, 'UNASSIGNED');
+      assert.equal(design.allocations.W02.state, state);
+      const changed = updateDraftDesign(original.operations[0], design);
+      assert.deepEqual(changed.subjectIds, []);
+      assert.equal(changed.design.allocations.W02.state, state);
+    }
+  }
+  assert.equal(transitionOperationDesign(undefined, ['W01','W02'], ['W01'], {}), null);
+  assert.equal(transitionOperationDesign(undefined, ['W01','W02'], ['W01'], {}, {W02:'UNASSIGNED'}), null);
+  for (const state of ['COMMON','SKIP'] as const) {
+    const design = transitionOperationDesign(undefined, ['W01','W02'], ['W01'], {}, {W02: state})!;
+    assert.equal(design.allocations.W02.state, state);
+    assert.deepEqual(updateDraftDesign(original.operations[0], design).subjectIds, state === 'COMMON' ? ['W01','W02'] : ['W01']);
+  }
+  assert.deepEqual(original, before, 'cancelling or inspecting a transition cannot mutate a source Run/Draft');
+});
+
+void test('QA-02 returning Common retains explicit Skip and requires explicit resolution of Unassigned', () => {
+  const design = {
+    mode: 'GROUPED' as const,
+    groups: [{id:'group',kind:'SPLIT' as const,name:'Split'}],
+    allocations: {
+      W01: {state:'ASSIGNED' as const,groupId:'group'},
+      W02: {state:'SKIP' as const},
+      W03: {state:'UNASSIGNED' as const},
+    },
+  };
+  const before = structuredClone(design);
+  assert.equal(transitionOperationDesign(design, ['W01','W02','W03'], ['W01'], {}), null);
+  for (const state of ['COMMON','SKIP'] as const) {
+    const next = transitionOperationDesign(design, ['W01','W02','W03'], ['W01'], {}, {W03:state})!;
+    assert.deepEqual(next.allocations, {W01:{state:'COMMON'},W02:{state:'SKIP'},W03:{state}});
+    assert.equal(next.groups.length,0);
+    const regrouped = transitionOperationDesign(next, ['W01','W02','W03'], [], {group:{id:'new',kind:'BASE',name:'Base'}})!;
+    assert.equal(regrouped.allocations.W02.state,'SKIP');
+    assert.equal(regrouped.allocations.W03.state,state === 'COMMON' ? 'UNASSIGNED' : 'SKIP');
+  }
+  assert.deepEqual(design,before);
+});
+
+void test('QA-02 explicit transition survives the Plan projection/validation boundary without altering legacy source', () => {
+  const legacy = participation25();
+  const before = structuredClone(legacy);
+  const ids = legacy.subjects.map(s=>s.id);
+  const applied = ids.filter(id=>legacy.subjectOperationIds[id]?.includes('A'));
+  const excluded = ids.filter(id=>!applied.includes(id));
+  assert.ok(excluded.length > 0);
+  const intent = {group:{id:'qa02',kind:'BASE' as const,name:'Base'}};
+  assert.equal(transitionOperationDesign(undefined,ids,applied,intent),null);
+  const choices = Object.fromEntries(excluded.map(id=>[id,'SKIP' as const]));
+  const design = transitionOperationDesign(undefined,ids,applied,intent,choices)!;
+  if (applied[0]) design.allocations[applied[0]] = {state:'ASSIGNED',groupId:'qa02'};
+  const plan = applyOperationDesign({...legacy,conditionResolution:'GROUPS_V2'},'A',design);
+  assert.deepEqual(validateOperationDesign(plan),[]);
+  for (const id of excluded) {
+    assert.equal(plan.operationDesign?.A.allocations[id].state,'SKIP');
+    assert.equal(plan.subjectOperationIds[id].includes('A'),false);
+  }
+  assert.deepEqual(legacy,before);
+  assert.deepEqual(plan.assignments,legacy.assignments,'conversion does not replicate or erase conditions');
 });

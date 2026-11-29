@@ -1,3 +1,4 @@
+import { transitionOperationDesign, transitionSubjectIds } from '@/src/features/run-registration/operation-design-transition';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { DxtApplication } from '@/src/application/dxt-application';
@@ -155,6 +156,32 @@ export async function operationGroupContract(db: SqlDatabase) {
       sourceBeforeCopy,
       'copy edits never mutate source design, scopes or values',
     );
+    // QA-02: the shared UI transition keeps explicit Skip across persisted mode changes.
+    let transitionRecord = (await app.runs.loadPlanning(copied.id))!;
+    const transitionIds = transitionRecord.snapshot.subjects.map((subject) => subject.id);
+    const transitionDesign = transitionRecord.snapshot.operationDesign![op];
+    assert.equal(transitionOperationDesign(transitionDesign, transitionIds, [], {}), null);
+    const requiredChoices = transitionSubjectIds(transitionDesign, transitionIds, [], {});
+    const common = transitionOperationDesign(transitionDesign, transitionIds, [], {},
+      Object.fromEntries(requiredChoices.map((id) => [id, 'COMMON' as const])))!;
+    const commonSnapshot = applyOperationDesign(transitionRecord.snapshot, op, common);
+    commonSnapshot.assignments = commonSnapshot.assignments.filter((a) => a.processStepId !== op || !a.groupId);
+    await app.runs.savePlanning({...transitionRecord, snapshot: commonSnapshot}, `groups-common-${slug}`);
+    transitionRecord = (await app.runs.loadPlanning(copied.id))!;
+    assert.equal(transitionRecord.snapshot.operationDesign![op].allocations[s2.id].state, 'SKIP');
+    assert.equal(transitionRecord.snapshot.operationDesign![op].allocations[s3.id].state, 'SKIP');
+    assert.equal(transitionRecord.snapshot.subjectOperationIds[s2.id].includes(op), false);
+    assert.equal(transitionRecord.snapshot.subjectOperationIds[s3.id].includes(op), false);
+    assert.equal(transitionRecord.snapshot.operationDesign![op].allocations[s4.id].state, 'COMMON');
+    assert.equal(transitionRecord.snapshot.assignments.find((a) => a.subjectId === s2.id && a.processStepId === op && a.kind === numeric.kind && a.label === numeric.label)?.value, '0');
+    const regrouped = transitionOperationDesign(transitionRecord.snapshot.operationDesign![op], transitionIds, [],
+      {group: {id: 'qa02-regroup', kind: 'SPLIT', name: 'Split'}})!;
+    await app.runs.savePlanning({...transitionRecord, snapshot: applyOperationDesign(transitionRecord.snapshot, op, regrouped)}, `groups-regroup-${slug}`);
+    const reloadedTransition = (await app.runs.loadPlanning(copied.id))!;
+    assert.equal(reloadedTransition.snapshot.operationDesign![op].allocations[s2.id].state, 'SKIP');
+    assert.equal(reloadedTransition.snapshot.operationDesign![op].allocations[s4.id].state, 'UNASSIGNED');
+    assert.equal(reloadedTransition.snapshot.subjectOperationIds[s4.id].includes(op), false);
+    assert.deepEqual(await app.repositories.run.getSnapshot(saved.id), sourceBeforeCopy);
     let record = (await app.runs.loadPlanning(saved.id))!;
     const oldWriter = {
       ...record,

@@ -15,6 +15,7 @@ import { provisionReasoningContexts } from '@/src/infrastructure/postgres/reason
 import { seedScientificTestPrincipal } from './postgres-reasoning-fixtures';
 import { completeLegacyFixtureMeasurementPlans } from './complete-legacy-fixture-measurement-plans';
 import { runJudgmentContract } from './postgres-run-judgment-contract';
+import { criteriaFreeNextActionContract } from './postgres-criteria-free-next-action-contract';
 const run = promisify(execFile);
 void test('Run judgment Native PostgreSQL: criteria-free and optional Evaluation with preserved history/permissions', async () => {
   const bin = process.env.DXT_TEST_POSTGRES_BIN;
@@ -36,8 +37,10 @@ void test('Run judgment Native PostgreSQL: criteria-free and optional Evaluation
     const migrations = 'src/infrastructure/postgres/migrations';
     for (const file of (await readdir(migrations)).filter(f => /^\d+.*\.sql$/.test(f)).sort()) await db.query(await readFile(join(migrations, file), 'utf8'));
     await seedProductionSlice(db, configurationRepository); await seedScientificTestPrincipal(db);
-    await provisionMeasurementReferences(db, definitions); await provisionReasoningContexts(db, lifecycleAuthoringProfiles);
+    await provisionMeasurementReferences(db, definitions);
     await completeLegacyFixtureMeasurementPlans(db);
+    await criteriaFreeNextActionContract(db);
+    await provisionReasoningContexts(db, lifecycleAuthoringProfiles);
     for (const result of await runJudgmentContract(db)) console.log(result);
   } finally {
     await db?.close(); if (started) await run(join(bin, 'pg_ctl'), ['-D', data, 'stop', '-m', 'fast', '-w']);

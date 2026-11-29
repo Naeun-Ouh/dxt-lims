@@ -3,12 +3,11 @@ import { useState, type ReactNode } from 'react';
 import { useLocale } from '@/src/shared/i18n/locale';
 import { DxtGridFrame } from '@/src/shared/ui/dxt-grid';
 import {
-  addOperationGroup,
-  commonOperationDesign,
   removeOperationGroup,
   type Allocation,
   type OperationDesign,
 } from './operation-design';
+import { transitionOperationDesign, transitionSubjectIds, type DesignTransition, type TransitionChoice } from './operation-design-transition';
 import { operationGroupTitle, operationGroupLabel, operationGroupDescription } from './operation-group-display';
 import { groupText } from './group-messages';
 export type ConditionScope = { groupId?: string; subjectId?: string };
@@ -33,23 +32,28 @@ export function OperationGroupEditor({
   const g = (key: Parameters<typeof groupText>[1]) => groupText(locale, key);
   const [scope, setScope] = useState<ConditionScope>({});
   const [announcement, setAnnouncement] = useState('');
-  const add = (kind: 'BASE' | 'SPLIT') => {
-    const group = {
-      id: crypto.randomUUID(),
-      kind,
-      name: kind === 'BASE' ? 'Base' : 'Split',
-    };
-    onChange(
-      addOperationGroup(
-        design ?? commonOperationDesign(subjects.map((s) => s.id)),
-        group,
-      ),
-    );
-    setScope({ groupId: group.id });
+  const [pendingTransition, setPendingTransition] = useState<DesignTransition | null>(null);
+  const [transitionChoices, setTransitionChoices] = useState<Record<string, TransitionChoice>>({});
+  const subjectIds = subjects.map((s) => s.id);
+  const transition = (intent: DesignTransition, choices: Record<string, TransitionChoice> = {}) => {
+    const next = transitionOperationDesign(design, subjectIds, appliedSubjectIds, intent, choices);
+    if (!next) {
+      setPendingTransition(intent);
+      setTransitionChoices(choices);
+      return;
+    }
+    onChange(next, intent.group ? undefined : design?.groups.map((x) => x.id));
+    setScope(intent.group ? {groupId: intent.group.id} : {});
+    setPendingTransition(null);
+    setTransitionChoices({});
   };
+  const add = (kind: 'BASE' | 'SPLIT') => transition({group: {
+    id: crypto.randomUUID(), kind, name: kind === 'BASE' ? 'Base' : 'Split',
+  }});
   const allocate = (id: string, value: string) => {
-    // Explicit user action starts a design. Legacy absence is never silently Skip.
-    const current = design ?? commonOperationDesign(subjects.map((s) => s.id));
+    // Legacy transitions require explicit choices before an editable design exists.
+    if (!design) return;
+    const current = design;
     const allocation: Allocation = value.startsWith('GROUP:')
       ? { state: 'ASSIGNED', groupId: value.slice(6) }
       : { state: value as Allocation['state'] };
@@ -92,11 +96,7 @@ export function OperationGroupEditor({
                     !window.confirm(g('commonWarning'))
                   )
                     return;
-                  onChange(
-                    commonOperationDesign(subjects.map((s) => s.id)),
-                    design?.groups.map((x) => x.id),
-                  );
-                  setScope({});
+                  transition({});
                 }}
               >
                 {g('commonAction')}
@@ -105,6 +105,28 @@ export function OperationGroupEditor({
           </div>
         )}
       </div>
+      {pendingTransition && !readOnly && (
+        <fieldset>
+          <legend>{g('transitionTitle')}</legend>
+          <p>{g('transitionHelp')}</p>
+          {transitionSubjectIds(design, subjectIds, appliedSubjectIds, pendingTransition).map((id) => (
+            <label key={id}>
+              {subjects.find((s) => s.id === id)?.displayLabel ?? id}
+              <select
+                aria-label={`${id} · ${g('transitionTitle')}`}
+                value={transitionChoices[id] ?? ''}
+                onChange={(e) => setTransitionChoices({...transitionChoices, [id]: e.target.value as TransitionChoice})}
+              >
+                <option value="">{g('chooseState')}</option>
+                <option value={pendingTransition.group ? 'UNASSIGNED' : 'COMMON'}>{g(pendingTransition.group ? 'UNASSIGNED' : 'COMMON')}</option>
+                <option value="SKIP">{g('SKIP')}</option>
+              </select>
+            </label>
+          ))}
+          <button type="button" className="entry-button" disabled={!transitionOperationDesign(design, subjectIds, appliedSubjectIds, pendingTransition, transitionChoices)} onClick={() => transition(pendingTransition, transitionChoices)}>{g('applyTransition')}</button>
+          <button type="button" className="entry-button" onClick={() => {setPendingTransition(null); setTransitionChoices({});}}>{t('Cancel')}</button>
+        </fieldset>
+      )}
       <p>{g('warning')}</p>
       <DxtGridFrame label={g('allocation')}>
         <table

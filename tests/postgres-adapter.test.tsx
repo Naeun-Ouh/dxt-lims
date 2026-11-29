@@ -1,3 +1,4 @@
+import { parameterIdentityContract, sameLabelConfiguration } from './postgres-parameter-identity-contract';
 import {operationGroupContract} from './postgres-operation-group-contract';
 import {completeLegacyFixtureMeasurementPlans} from './complete-legacy-fixture-measurement-plans';
 import {runCriteriaContract} from './postgres-run-criteria-contract';
@@ -58,7 +59,7 @@ import { createInMemoryRepositories } from '@/src/infrastructure/memory/in-memor
 
 const migrationPath = join(process.cwd(), 'src/infrastructure/postgres/migrations/001_production_adapter_slice_1.sql');
 
-async function withDatabase() {
+async function withDatabase(configuration = configurationRepository) {
   const directory = await mkdtemp(join(tmpdir(), 'dxt-postgres-slice-'));
   const dataDir = join(directory, 'postgres');
   const database = await PGliteTestDatabase.open(dataDir);
@@ -85,11 +86,11 @@ async function withDatabase() {
     await database.exec(await readFile(join(process.cwd(), 'src/infrastructure/postgres/migrations/021_run_judgment_optional_basis.sql'), 'utf8'));
     await database.exec(await readFile(join(process.cwd(), 'src/infrastructure/postgres/migrations/022_recipe_source_bindings.sql'), 'utf8'));
 
-  await seedProductionSlice(database, configurationRepository);
+  await seedProductionSlice(database, configuration);
   await seedScientificTestPrincipal(database);
   await provisionMeasurementReferences(database, definitions);
   await provisionReasoningContexts(database,lifecycleAuthoringProfiles);
-  await completeLegacyFixtureMeasurementPlans(database);
+  if (configuration === configurationRepository) await completeLegacyFixtureMeasurementPlans(database);
   return { directory, dataDir, database };
 }
 
@@ -344,3 +345,5 @@ void test('Run criteria: immutable revisions, exact adoption, optional continuat
 void test('PostgreSQL Group vertical slice preserves explicit allocations, inheritance, warnings and Plan lock',async()=>{
  const state=await withDatabase();try{await operationGroupContract(state.database);}finally{await state.database.close();await rm(state.directory,{recursive:true,force:true});}
 });
+
+void test('QA03 same-label Parameter identities are rejected atomically at authoritative Run boundaries',async()=>{const s=await withDatabase(sameLabelConfiguration());try{await parameterIdentityContract(s.database);}finally{await s.database.close();await rm(s.directory,{recursive:true,force:true});}});

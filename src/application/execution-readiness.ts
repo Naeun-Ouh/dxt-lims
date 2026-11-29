@@ -29,6 +29,27 @@ export function executionReadiness(
 ) {
   const warnings:string[]=[];
   const flexible=snapshot.conditionResolution==='GROUPS_V2';
+  const assignmentsByOperation = new Map<string | null, RunPlanningSnapshot['assignments']>();
+  for (const assignment of snapshot.assignments) {
+    const items = assignmentsByOperation.get(assignment.processStepId) ?? [];
+    items.push(assignment);
+    assignmentsByOperation.set(assignment.processStepId, items);
+  }
+  const effectiveBySubject = new Map<string, Map<string | null, RunPlanningSnapshot['assignments']>>();
+  const operationValues = (subjectId: string, operationId: string) => {
+    if (!flexible) return assignmentsByOperation.get(operationId) ?? [];
+    let operations = effectiveBySubject.get(subjectId);
+    if (!operations) {
+      operations = new Map();
+      for (const assignment of Object.values(effectiveAssignments(snapshot, subjectId))) {
+        const items = operations.get(assignment.processStepId) ?? [];
+        items.push(assignment);
+        operations.set(assignment.processStepId, items);
+      }
+      effectiveBySubject.set(subjectId, operations);
+    }
+    return operations.get(operationId) ?? [];
+  };
   for(const [op,design] of Object.entries(snapshot.operationDesign??{}))for(const [subject,a] of Object.entries(design.allocations))if(a.state==='UNASSIGNED')warnings.push(`Unassigned Subject: {0}.|${snapshot.steps.find(s=>s.id===op)?.label??op} · ${subject}`);
   const missing: string[] = [],
     measurementMissing: string[] = [];
@@ -95,11 +116,28 @@ export function executionReadiness(
         moduleReferenceId: op.context.moduleReferenceId ?? undefined,
         experimentTypeProfileVersionId: snapshot.experimentTypeProfileVersionId,
       });
+      // Match the existing persistence contract before effective label-keyed projection.
+      // Distinct exact definitions with the same displayed condition cannot be persisted
+      // in one Operation. A confirmation must not advertise that plan as READY.
+      if (snapshot.conditionResolution) {
+        const displayed = new Map<string, string>();
+        for (const assignment of assignmentsByOperation.get(op.id) ?? []) {
+          const definition = definitions.find(d => d.assignmentKind === assignment.kind &&
+            (d.assignmentReferenceRevisionId === assignment.referenceId ||
+              d.allowedOptions.some(option => option.referenceId === assignment.referenceId)));
+          if (!definition) continue;
+          const key = JSON.stringify([assignment.kind, assignment.label]);
+          const previous = displayed.get(key);
+          if (previous && previous !== definition.applicabilityRuleId)
+            missing.push('More than one condition has the same name in this Operation. Ask the configuration administrator to resolve the ambiguity.');
+          displayed.set(key, definition.applicabilityRuleId);
+        }
+      }
       for (const d of definitions) {
         for (const subject of snapshot.subjects.filter((s) =>
           snapshot.subjectOperationIds[s.id]?.includes(op.id),
         )) {
-          const values = (flexible?Object.values(effectiveAssignments(snapshot,subject.id)):snapshot.assignments).filter(
+          const values = operationValues(subject.id, op.id).filter(
             (a) =>
               a.processStepId === op.id &&
               (!a.subjectId || a.subjectId === subject.id) &&
