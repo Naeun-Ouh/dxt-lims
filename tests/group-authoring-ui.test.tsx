@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { transitionOperationDesign, transitionSubjectIds } from '@/src/features/run-registration/operation-design-transition';
 import { applyOperationDesign, validateOperationDesign } from '@/src/features/run-registration/operation-design';
 import { operationGroupTitle, operationGroupLabel, operationGroupDescription } from '@/src/features/run-registration/operation-group-display';
@@ -446,4 +447,17 @@ void test('QA-09 persisted 1200×25 Group Plan is collapsed on the first React r
   assert.ok(renderedOperations>0&&renderedOperations<=40,'the existing virtual window bounds rendered Operations');
   assert.doesNotMatch(html,/class="grid-variable-row/,'effects do not run in SSR: the first render itself must be collapsed');
   assert.match(html,/Expand /);
+  const spacer=html.match(/<td[^>]*aria-label="Virtualized rows below"[^>]*style="height:(\d+)px"/);
+  assert.ok(spacer,'the first render includes the omitted rows as a height-bearing spacer');
+  assert.equal(Number(spacer[1]),(1200-renderedOperations)*26);
+  const stylesheet=readFileSync('app/globals.css','utf8');
+  const spacerRules=[...stylesheet.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((rule)=>rule[1].includes('.grid-spacer'));
+  assert.ok(spacerRules.length>0);
+  for(const [,selector,declarations] of spacerRules) {
+    assert.doesNotMatch(declarations,/(?:^|;)\s*(?:min-|max-)?height\s*:[^;]*!important/i,`${selector} must not override virtual inline height`);
+  }
+  const cellRule=spacerRules.find((rule)=>rule[1].includes('.workspace-plan-final .grid-plan-table > tbody > .grid-spacer > td'))!;
+  assert.ok(cellRule,'spacers must be scoped separately from sticky and compact data columns');
+  assert.match(cellRule[2],/position:\s*static\s*!important/);
+  assert.match(cellRule[2],/display:\s*table-cell\s*!important/);
 });
