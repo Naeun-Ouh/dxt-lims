@@ -70,7 +70,7 @@ function assignmentFor(
     model.snapshot.assignments.find(
       (assignment) =>
         assignment.processStepId === operation.sourceOperationId &&
-        !assignment.subjectId &&
+        !assignment.subjectId && !assignment.groupId &&
         assignment.kind === definition.assignmentKind &&
         (assignment.referenceId === definition.assignmentReferenceId ||
           assignment.label === definition.label),
@@ -78,7 +78,7 @@ function assignmentFor(
       id: `${operation.id}-${definition.applicabilityId}`,
       kind: definition.assignmentKind,
       label: definition.label,
-      value: definition.defaultValue,
+      value: model.snapshot.conditionResolution==='GROUPS_V2'?'':definition.defaultValue,
       referenceId: definition.assignmentReferenceId,
       processStepId: operation.sourceOperationId,
       subjectId: null,
@@ -94,6 +94,17 @@ export function projectEngineeringGridRows(
   operations: GridOperation[],
   expanded: ReadonlySet<string>,
 ): EngineeringGridRow[] {
+  // A projection is tied to one immutable snapshot. Resolve once per Subject,
+  // lazily: collapsed Operations never scan assignments; no cache survives edits.
+  const subjects = new Map<string, Record<string, SetupAssignment>>();
+  const resolveSubject = (id: string) => {
+    let assignments = subjects.get(id);
+    if (!assignments) {
+      assignments = effectiveAssignments(model.snapshot, id);
+      subjects.set(id, assignments);
+    }
+    return assignments;
+  };
   return operations.flatMap((operation) => {
     const parent: EngineeringGridRow = {
       id: `${operation.id}:operation`,
@@ -122,7 +133,7 @@ export function projectEngineeringGridRows(
     )
       .filter(
         (definition) =>
-          !model.explicitAssignments ||
+          !model.explicitAssignments || model.snapshot.conditionResolution==='GROUPS_V2' ||
           model.snapshot.assignments.some(
             (a) =>
               a.processStepId === operation.sourceOperationId &&
@@ -134,7 +145,7 @@ export function projectEngineeringGridRows(
         const assignment = assignmentFor(model, operation, definition);
         const values =
           operation.id === operation.sourceOperationId
-            ? subjectValues(model, assignment)
+            ? subjectValues(model, assignment, resolveSubject)
             : Object.fromEntries(
                 model.subjects.map((subject) => [subject.id, assignment.value]),
               );
@@ -146,7 +157,7 @@ export function projectEngineeringGridRows(
           assignment,
           role: assignment.intentRole,
           values,
-          ...(model.snapshot.conditionResolution === 'SUBJECT_FIRST_V1'
+          ...(model.snapshot.conditionResolution
             ? {
                 subjectRoles: Object.fromEntries(
                   model.subjects
@@ -157,7 +168,7 @@ export function projectEngineeringGridRows(
                     )
                     .map((subject) => [
                       subject.id,
-                      effectiveAssignments(model.snapshot, subject.id)[
+                      resolveSubject(subject.id)[
                         `${operation.sourceOperationId}:${assignment.kind}:${assignment.label}`
                       ]?.intentRole ?? assignment.intentRole,
                     ]),

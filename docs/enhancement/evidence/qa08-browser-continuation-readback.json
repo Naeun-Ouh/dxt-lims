@@ -1,0 +1,335 @@
+{
+  "label": "AGENT BROWSER JOURNEY FOLLOW-UP — AUTHORIZED API READBACK ONLY",
+  "humanAcceptance": "NOT RUN",
+  "agentBaseUrl": "http://127.0.0.1:55696",
+  "sourceRun": "run-6c98ce15-21a3-4600-8e9d-5239760f4941-3",
+  "destinationRun": "run-189a8110-cb94-4044-bc35-fe853313fcdd-4",
+  "sourceRoute": "/series/agent-integration-specimen/runs/3/engineering-grid?view=evaluation",
+  "destinationRoute": "/series/agent-integration-specimen/runs/4/engineering-grid?view=plan",
+  "provenance": {
+    "kind": "PREVIOUS_RUN",
+    "label": "Previous Run #3",
+    "sourceId": "run-6c98ce15-21a3-4600-8e9d-5239760f4941-3"
+  },
+  "decision": {
+    "id": "decision-1795950436767-8xp8v7",
+    "reason": "",
+    "conclusion": "AGENT QA-08 synthetic continuation verification",
+    "nextAction": {
+      "note": "AGENT test only: preserve grouped plan in next iteration",
+      "nextActionTypeDefinitionId": "agent-integration-specimen-next-action-design-next"
+    },
+    "recordedAt": "2026-11-29T11:07:16+09:00",
+    "recordedBy": "AGENT TEST ONLY agent-integration-writer",
+    "evaluations": [],
+    "experimentRunId": "run-6c98ce15-21a3-4600-8e9d-5239760f4941-3",
+    "criterionAssessments": []
+  },
+  "decisionVersion": 1,
+  "interpretationContextId": null,
+  "sourceCriteriaCount": 0,
+  "destinationCriteriaCount": 0,
+  "subjects": [
+    {
+      "id": "AGENT-SP01",
+      "type": "SPECIMEN",
+      "displayLabel": "AGENT-SP01"
+    },
+    {
+      "id": "AGENT-SP02",
+      "type": "SPECIMEN",
+      "displayLabel": "AGENT-SP02"
+    },
+    {
+      "id": "AGENT-SP03",
+      "type": "SPECIMEN",
+      "displayLabel": "AGENT-SP03"
+    },
+    {
+      "id": "AGENT-SP04",
+      "type": "SPECIMEN",
+      "displayLabel": "AGENT-SP04"
+    },
+    {
+      "id": "AGENT-SP05",
+      "type": "SPECIMEN",
+      "displayLabel": "AGENT-SP05"
+    },
+    {
+      "id": "AGENT-SP06",
+      "type": "SPECIMEN",
+      "displayLabel": "AGENT-SP06"
+    },
+    {
+      "id": "AGENT-SP07",
+      "type": "SPECIMEN",
+      "displayLabel": "AGENT-SP07"
+    },
+    {
+      "id": "AGENT-SP08",
+      "type": "SPECIMEN",
+      "displayLabel": "AGENT-SP08"
+    }
+  ],
+  "steps": [
+    {
+      "id": "agent-stabilization-groups-operation-1",
+      "label": "Coat",
+      "operationDefinitionId": "operation-material-coat-v1",
+      "role": "PROCESS",
+      "measurementPoint": null,
+      "context": {
+        "areaLabel": "Material R&D",
+        "moduleLabel": "",
+        "equipmentLabel": "equipment-material-manual-r1",
+        "moduleReferenceId": null,
+        "equipmentReferenceId": "equipment-material-manual-r1",
+        "areaDefinitionRevisionId": "area-material-rd-v1"
+      }
+    },
+    {
+      "id": "agent-stabilization-groups-operation-2",
+      "label": "Coat",
+      "operationDefinitionId": "operation-material-coat-v1",
+      "role": "PROCESS",
+      "measurementPoint": null,
+      "context": {
+        "areaLabel": "Material R&D",
+        "moduleLabel": "",
+        "equipmentLabel": "equipment-material-manual-r1",
+        "moduleReferenceId": null,
+        "equipmentReferenceId": "equipment-material-manual-r1",
+        "areaDefinitionRevisionId": "area-material-rd-v1"
+      }
+    }
+  ],
+  "operationDesign": {
+    "agent-stabilization-groups-operation-1": {
+      "mode": "GROUPED",
+      "groups": [
+        {
+          "id": "agent-stabilization-groups-operation-1-base",
+          "kind": "BASE",
+          "name": "Base"
+        },
+        {
+          "id": "agent-stabilization-groups-operation-1-split-1",
+          "kind": "SPLIT",
+          "name": "Split"
+        },
+        {
+          "id": "agent-stabilization-groups-operation-1-split-2",
+          "kind": "SPLIT",
+          "name": "Split"
+        },
+        {
+          "id": "agent-stabilization-groups-operation-1-split-3",
+          "kind": "SPLIT",
+          "name": "Split"
+        }
+      ],
+      "allocations": {
+        "AGENT-SP01": {
+          "state": "ASSIGNED",
+          "groupId": "agent-stabilization-groups-operation-1-base"
+        },
+        "AGENT-SP02": {
+          "state": "ASSIGNED",
+          "groupId": "agent-stabilization-groups-operation-1-split-1"
+        },
+        "AGENT-SP03": {
+          "state": "ASSIGNED",
+          "groupId": "agent-stabilization-groups-operation-1-split-2"
+        },
+        "AGENT-SP04": {
+          "state": "ASSIGNED",
+          "groupId": "agent-stabilization-groups-operation-1-split-3"
+        },
+        "AGENT-SP05": {
+          "state": "ASSIGNED",
+          "groupId": "agent-stabilization-groups-operation-1-base"
+        },
+        "AGENT-SP06": {
+          "state": "ASSIGNED",
+          "groupId": "agent-stabilization-groups-operation-1-split-1"
+        },
+        "AGENT-SP07": {
+          "state": "SKIP"
+        },
+        "AGENT-SP08": {
+          "state": "UNASSIGNED"
+        }
+      }
+    },
+    "agent-stabilization-groups-operation-2": {
+      "mode": "GROUPED",
+      "groups": [
+        {
+          "id": "agent-stabilization-groups-operation-2-base",
+          "kind": "BASE",
+          "name": "Base"
+        },
+        {
+          "id": "agent-stabilization-groups-operation-2-split-1",
+          "kind": "SPLIT",
+          "name": "Split"
+        },
+        {
+          "id": "agent-stabilization-groups-operation-2-split-2",
+          "kind": "SPLIT",
+          "name": "Split"
+        },
+        {
+          "id": "agent-stabilization-groups-operation-2-split-3",
+          "kind": "SPLIT",
+          "name": "Split"
+        }
+      ],
+      "allocations": {
+        "AGENT-SP01": {
+          "state": "ASSIGNED",
+          "groupId": "agent-stabilization-groups-operation-2-base"
+        },
+        "AGENT-SP02": {
+          "state": "ASSIGNED",
+          "groupId": "agent-stabilization-groups-operation-2-split-1"
+        },
+        "AGENT-SP03": {
+          "state": "ASSIGNED",
+          "groupId": "agent-stabilization-groups-operation-2-split-2"
+        },
+        "AGENT-SP04": {
+          "state": "ASSIGNED",
+          "groupId": "agent-stabilization-groups-operation-2-split-3"
+        },
+        "AGENT-SP05": {
+          "state": "ASSIGNED",
+          "groupId": "agent-stabilization-groups-operation-2-base"
+        },
+        "AGENT-SP06": {
+          "state": "ASSIGNED",
+          "groupId": "agent-stabilization-groups-operation-2-split-1"
+        },
+        "AGENT-SP07": {
+          "state": "SKIP"
+        },
+        "AGENT-SP08": {
+          "state": "UNASSIGNED"
+        }
+      }
+    }
+  },
+  "subjectOperationIds": {
+    "AGENT-SP01": [
+      "agent-stabilization-groups-operation-1",
+      "agent-stabilization-groups-operation-2"
+    ],
+    "AGENT-SP02": [
+      "agent-stabilization-groups-operation-1",
+      "agent-stabilization-groups-operation-2"
+    ],
+    "AGENT-SP03": [
+      "agent-stabilization-groups-operation-1",
+      "agent-stabilization-groups-operation-2"
+    ],
+    "AGENT-SP04": [
+      "agent-stabilization-groups-operation-1",
+      "agent-stabilization-groups-operation-2"
+    ],
+    "AGENT-SP05": [
+      "agent-stabilization-groups-operation-1",
+      "agent-stabilization-groups-operation-2"
+    ],
+    "AGENT-SP06": [
+      "agent-stabilization-groups-operation-1",
+      "agent-stabilization-groups-operation-2"
+    ],
+    "AGENT-SP07": [],
+    "AGENT-SP08": []
+  },
+  "exactAssignments": [
+    {
+      "kind": "CONDITION",
+      "label": "Coating Thickness",
+      "value": "20",
+      "referenceId": "condition-coating-thickness-v1",
+      "processStepId": "agent-stabilization-groups-operation-1",
+      "subjectId": null,
+      "positionId": null,
+      "intentRole": "FIXED",
+      "groupId": null,
+      "applicabilityId": "material-coating-thickness-r1"
+    },
+    {
+      "kind": "CONDITION",
+      "label": "Coating Thickness",
+      "value": "0",
+      "referenceId": "condition-coating-thickness-v1",
+      "processStepId": "agent-stabilization-groups-operation-1",
+      "subjectId": null,
+      "positionId": null,
+      "intentRole": "VARIED",
+      "groupId": "agent-stabilization-groups-operation-1-split-1",
+      "applicabilityId": "material-coating-thickness-r1"
+    },
+    {
+      "kind": "CONDITION",
+      "label": "Coating Thickness",
+      "value": "5",
+      "referenceId": "condition-coating-thickness-v1",
+      "processStepId": "agent-stabilization-groups-operation-1",
+      "subjectId": "AGENT-SP02",
+      "positionId": null,
+      "intentRole": "FIXED",
+      "groupId": null,
+      "applicabilityId": "material-coating-thickness-r1"
+    },
+    {
+      "kind": "CONDITION",
+      "label": "Coating Thickness",
+      "value": "20",
+      "referenceId": "condition-coating-thickness-v1",
+      "processStepId": "agent-stabilization-groups-operation-2",
+      "subjectId": null,
+      "positionId": null,
+      "intentRole": "FIXED",
+      "groupId": null,
+      "applicabilityId": "material-coating-thickness-r1"
+    },
+    {
+      "kind": "CONDITION",
+      "label": "Coating Thickness",
+      "value": "0",
+      "referenceId": "condition-coating-thickness-v1",
+      "processStepId": "agent-stabilization-groups-operation-2",
+      "subjectId": null,
+      "positionId": null,
+      "intentRole": "VARIED",
+      "groupId": "agent-stabilization-groups-operation-2-split-1",
+      "applicabilityId": "material-coating-thickness-r1"
+    },
+    {
+      "kind": "CONDITION",
+      "label": "Coating Thickness",
+      "value": "5",
+      "referenceId": "condition-coating-thickness-v1",
+      "processStepId": "agent-stabilization-groups-operation-2",
+      "subjectId": "AGENT-SP02",
+      "positionId": null,
+      "intentRole": "FIXED",
+      "groupId": null,
+      "applicabilityId": "material-coating-thickness-r1"
+    }
+  ],
+  "assertions": {
+    "sameGroupsAndIds": true,
+    "sameAllocationsIncludingSkipAndUnassigned": true,
+    "sameSubjectsAndOperationOrder": true,
+    "sameConditionIdentityValueAndRole": true,
+    "sameExactConfiguration": true,
+    "newAssignmentProvenancePreviousRun": true,
+    "zeroCriteriaRevisionsInSourceAndDestination": true,
+    "savedPreviewChangedCount": 0
+  },
+  "note": "Browser actions were performed by the integration agent; this readback does not represent Human acceptance."
+}

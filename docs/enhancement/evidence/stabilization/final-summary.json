@@ -1,0 +1,166 @@
+{
+  "recordedAt": "2026-11-29T09:59:51.920509+00:00",
+  "source": "final-source-manifest.json",
+  "humanAcceptance": "NOT RUN",
+  "fullRegression": {
+    "log": "final-regression.log",
+    "exitCode": 0,
+    "tests": 400,
+    "pass": 400,
+    "fail": 0,
+    "skipped": 0
+  },
+  "nativePostgres": [
+    {
+      "log": "final-native-full.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "log": "final-native-groups.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "log": "final-native-judgment.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "log": "final-native-migration-runner.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "log": "final-native-sample.log",
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "log": "final-native-source.log",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    }
+  ],
+  "nativePostgresTotal": {
+    "tests": 20,
+    "pass": 20,
+    "fail": 0,
+    "skipped": 0
+  },
+  "nativeExitCodes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "finalNativeFullExitCode": 0,
+  "typescript": {
+    "exitCode": 0,
+    "log": "final-typescript.log",
+    "temporaryConfig": "extends tsconfig.json; incremental false; excludes node_modules,tmp; removed after check"
+  },
+  "lint": {
+    "exitCode": 0,
+    "fileCount": 70,
+    "files": [
+      "app/api/recipe-sources/route.ts",
+      "scripts/migrate-production-slice-1.mjs",
+      "src/application/condition-resolution.ts",
+      "src/application/dxt-application.ts",
+      "src/application/execution-readiness.ts",
+      "src/application/plan-authoring.ts",
+      "src/application/recipe-source.ts",
+      "src/application/repository-ports.ts",
+      "src/application/run-creation.ts",
+      "src/application/run-draft.ts",
+      "src/application/sample-lifecycle.ts",
+      "src/application/sample-revision-clone.ts",
+      "src/features/experiment-series/production-run-entry.tsx",
+      "src/features/experiment-series/run-creation-review.tsx",
+      "src/features/experiment-series/run-draft-editor.tsx",
+      "src/features/experiment-series/run-draft-group-edit.ts",
+      "src/features/experiment-series/run-draft-group-grid.tsx",
+      "src/features/experiment-series/run-draft-subjects.tsx",
+      "src/features/experiment-series/run-draft-warnings.tsx",
+      "src/features/reference-studio/definitions-view.tsx",
+      "src/features/reference-studio/recipe-source-association-editor.tsx",
+      "src/features/run-registration/actual-execution-grid.tsx",
+      "src/features/run-registration/actual-execution-model.ts",
+      "src/features/run-registration/engineering-grid-model.ts",
+      "src/features/run-registration/engineering-grid-plan-edit.ts",
+      "src/features/run-registration/engineering-grid.tsx",
+      "src/features/run-registration/evaluation-execution-grid.tsx",
+      "src/features/run-registration/evaluation-workflow.ts",
+      "src/features/run-registration/group-binding-edit.ts",
+      "src/features/run-registration/group-messages.ts",
+      "src/features/run-registration/inline-model.ts",
+      "src/features/run-registration/judgment-messages.ts",
+      "src/features/run-registration/lifecycle-authoring.ts",
+      "src/features/run-registration/operation-design.ts",
+      "src/features/run-registration/operation-group-display.ts",
+      "src/features/run-registration/operation-group-editor.tsx",
+      "src/features/run-registration/plan-operation-design-editor.tsx",
+      "src/features/run-registration/planning-model.ts",
+      "src/features/run-registration/recipe-source-editor.tsx",
+      "src/features/run-registration/run-criteria-panel.tsx",
+      "src/features/samples/production-samples.tsx",
+      "src/features/samples/revision-form.tsx",
+      "src/features/samples/selection-detail.tsx",
+      "src/infrastructure/postgres/operation-design.ts",
+      "src/infrastructure/postgres/postgres-execution-repository.ts",
+      "src/infrastructure/postgres/postgres-measurement-repository.ts",
+      "src/infrastructure/postgres/postgres-reasoning-repositories.ts",
+      "src/infrastructure/postgres/postgres-recipe-sources.ts",
+      "src/infrastructure/postgres/postgres-repositories.ts",
+      "src/infrastructure/postgres/sample-lifecycle.ts",
+      "src/shared/i18n/allocation-messages.ts",
+      "src/shared/i18n/sample-revision-messages.ts",
+      "tests/evaluation-workflow.test.tsx",
+      "tests/group-authoring-ui.test.tsx",
+      "tests/group-delta.test.ts",
+      "tests/migration-runner-native.test.ts",
+      "tests/operation-design.test.ts",
+      "tests/postgres-adapter.test.tsx",
+      "tests/postgres-native.test.ts",
+      "tests/postgres-operation-group-contract.ts",
+      "tests/postgres-plan-authoring-contract.ts",
+      "tests/postgres-recipe-source-contract.ts",
+      "tests/postgres-run-judgment-contract.ts",
+      "tests/postgres-sample-runtime.test.ts",
+      "tests/postgres-stable-plan-native.test.ts",
+      "tests/recipe-source-native.test.ts",
+      "tests/recipe-source.test.ts",
+      "tests/run-judgment-native.test.ts",
+      "tests/run.mjs",
+      "tests/sample-revision-clone.test.tsx"
+    ],
+    "log": "final-lint.log"
+  },
+  "productionBuild": {
+    "exitCode": 0,
+    "profile": "DXT_REPOSITORY=postgres",
+    "log": "final-build.log",
+    "logFormatting": "Trailing padding/blank EOF removed from captured build log; content and exit result unchanged."
+  },
+  "diffCheck": {
+    "exitCode": 0,
+    "log": "final-diff-check.log"
+  },
+  "sourceChangedAfterValidationStart": [],
+  "timingNote": "Final whole regression, full native PostgreSQL and production build ran after the final CSS correction. Focused native contracts, TSC and lint ran before only that CSS change; non-CSS source hashes are identical. Earlier successful400-test run is preserved in pre-final-css-regression.log, not counted twice."
+}

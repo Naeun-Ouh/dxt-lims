@@ -1,0 +1,62 @@
+{
+  "scope": "Pure in-memory projection of read-only AGENT fixture snapshot; not Human acceptance",
+  "agentDatabase": "127.0.0.1:55438",
+  "sourceRun": "agent-integration-wafer Run 3",
+  "counts": {
+    "operations": 1200,
+    "subjects": 25,
+    "assignments": 8400
+  },
+  "before": [
+    {
+      "operations": 30,
+      "subjects": 25,
+      "assignments": 210,
+      "copyMs": 8.616124999999982,
+      "interpretationMs": 219.29912499999998,
+      "readinessMs": 384.146417,
+      "changes": 0,
+      "status": "READY",
+      "warnings": 30
+    },
+    {
+      "operations": 60,
+      "subjects": 25,
+      "assignments": 420,
+      "copyMs": 7.984291999999982,
+      "interpretationMs": 509.06383300000005,
+      "readinessMs": 1619.336833,
+      "changes": 0,
+      "status": "READY",
+      "warnings": 60
+    }
+  ],
+  "after": [
+    {
+      "operations": 60,
+      "subjects": 25,
+      "assignments": 420,
+      "copyMs": 7.6947919999999925,
+      "interpretationMs": 17.346874999999997,
+      "readinessMs": 27.889958000000007,
+      "changes": 0,
+      "status": "READY",
+      "warnings": 60
+    },
+    {
+      "operations": 1200,
+      "subjects": 25,
+      "assignments": 8400,
+      "copyMs": 910.4316670000001,
+      "interpretationMs": 509.51599999999985,
+      "readinessMs": 807.746167,
+      "changes": 0,
+      "status": "READY",
+      "warnings": 1200
+    }
+  ],
+  "timingUnit": "milliseconds",
+  "baseline1200": "Not rerun after prior request was canceled at >4 minutes; measured bounded 30/60 operation slices only",
+  "databaseWrites": false,
+  "humanEnvironmentTouched": false
+}

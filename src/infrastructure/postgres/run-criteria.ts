@@ -36,7 +36,8 @@ async function root(sql: SqlSession, runId: string, lock = false) {
   if (!r) throw new ApplicationError('NOT_FOUND', 'Run is unavailable.');
   return r;
 }
-async function exactCatalog(
+/** Exact pinned choices only; reading them does not create or adopt Criteria. */
+export async function readExactConfigurationCatalog(
   sql: SqlSession,
   pin: string,
   principalId: string,
@@ -74,6 +75,10 @@ async function exactCatalog(
       ]),
     ),
   );
+  return catalog;
+}
+async function exactCatalog(sql: SqlSession, pin: string, principalId: string): Promise<ReferenceCatalog> {
+  const catalog = await readExactConfigurationCatalog(sql, pin, principalId);
   const measurement = await readMeasurementCatalog(sql, pin);
   for (const key of [
     'parameters',

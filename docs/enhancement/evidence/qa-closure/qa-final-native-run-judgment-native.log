@@ -1,0 +1,13 @@
+dts-improvement: zero Study/Run criteria, pinned Next Action, denied grant/unknown choice, judgment/readback/Next Run, unchanged source PASS
+adhesion-material-optimization: unconfigured Next Action remains empty, no fabricated criteria PASS
+dts-improvement: no Criteria/result/Evaluation/reason, exact readback, history, CAS, retry, revoked/no actor, criteria adoption, existing NextAction, both-basis admin/revoked/cross-org denial, simultaneous CAS PASS
+adhesion-material-optimization: no Criteria/result/Evaluation/reason, exact readback, history, CAS, retry, revoked/no actor, criteria adoption, existing NextAction, both-basis admin/revoked/cross-org denial, simultaneous CAS PASS
+✔ Run judgment Native PostgreSQL: criteria-free and optional Evaluation with preserved history/permissions (2143.578208ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2337.537709

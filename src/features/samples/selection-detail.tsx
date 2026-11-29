@@ -23,7 +23,10 @@ export function SampleSelectionDetail({
         revisionId,
       })
         .then((v) => {
-          if (active) setValue(v);
+          if (active) {
+            setValue(v);
+            setFailed(null);
+          }
         })
         .catch(() => {
           if (active) setFailed(revisionId);
@@ -32,7 +35,7 @@ export function SampleSelectionDetail({
       active = false;
     };
   }, [revisionId, denied]);
-  if (denied || failed === revisionId)
+  if (denied || (revisionId && failed === revisionId))
     return <span>{sampleText(locale, 'denied')}</span>;
   if (!revisionId) return <span>{sampleText(locale, 'unlinked')}</span>;
   if (!value || value.id !== revisionId)

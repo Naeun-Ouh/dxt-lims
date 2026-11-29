@@ -1,0 +1,164 @@
+{
+  "label": "AGENT READ-ONLY CONFIGURATION DISCOVERY",
+  "recordedAt": "2026-11-29T11:07:15.468Z",
+  "eligibleContexts": [
+    {
+      "packageVersionId": "agent-integration-specimen-package",
+      "experimentTypeProfileVersionId": "experiment-profile-material-rd-v1",
+      "subjectTypeRevisionId": "subject-specimen-r1",
+      "areaDefinitionRevisionId": "area-material-rd-v1",
+      "experimentType": "MATERIAL_EXPERIMENT",
+      "area": "MATERIAL_RND",
+      "label": "Material Experiment · Material R&D · Specimen · v1",
+      "subjectLabel": "Specimen"
+    },
+    {
+      "packageVersionId": "agent-integration-wafer-package",
+      "experimentTypeProfileVersionId": "experiment-profile-photo-v1",
+      "subjectTypeRevisionId": "subject-wafer-r1",
+      "areaDefinitionRevisionId": "area-photo-v1",
+      "experimentType": "PROCESS_EXPERIMENT",
+      "area": "PHOTO",
+      "label": "Process Experiment · PHOTO · Wafer · v1",
+      "subjectLabel": "Wafer"
+    },
+    {
+      "packageVersionId": "config-package-cmp-v1",
+      "experimentTypeProfileVersionId": "experiment-profile-cmp-v1",
+      "subjectTypeRevisionId": "subject-wafer-r1",
+      "areaDefinitionRevisionId": "area-cmp-v1",
+      "experimentType": "PROCESS_EXPERIMENT",
+      "area": "CMP",
+      "label": "Process Experiment · CMP · Wafer · v1",
+      "subjectLabel": "Wafer"
+    },
+    {
+      "packageVersionId": "config-package-material-rd-v1",
+      "experimentTypeProfileVersionId": "experiment-profile-material-rd-v1",
+      "subjectTypeRevisionId": "subject-specimen-r1",
+      "areaDefinitionRevisionId": "area-material-rd-v1",
+      "experimentType": "MATERIAL_EXPERIMENT",
+      "area": "MATERIAL_RND",
+      "label": "Material Experiment · Material R&D · Specimen · v1",
+      "subjectLabel": "Specimen"
+    },
+    {
+      "packageVersionId": "config-package-photo-v2",
+      "experimentTypeProfileVersionId": "experiment-profile-photo-v1",
+      "subjectTypeRevisionId": "subject-wafer-r1",
+      "areaDefinitionRevisionId": "area-photo-v1",
+      "experimentType": "PROCESS_EXPERIMENT",
+      "area": "PHOTO",
+      "label": "Process Experiment · PHOTO · Wafer · v2",
+      "subjectLabel": "Wafer"
+    }
+  ],
+  "deviceContexts": [],
+  "packages": [
+    {
+      "id": "agent-integration-specimen-package",
+      "status": "ACTIVE",
+      "experimentProfiles": [
+        "experiment-profile-material-rd-v1"
+      ]
+    },
+    {
+      "id": "agent-integration-wafer-package",
+      "status": "ACTIVE",
+      "experimentProfiles": [
+        "experiment-profile-photo-v1"
+      ]
+    },
+    {
+      "id": "config-package-cmp-v1",
+      "status": "ACTIVE",
+      "experimentProfiles": [
+        "experiment-profile-cmp-v1"
+      ]
+    },
+    {
+      "id": "config-package-material-rd-v1",
+      "status": "ACTIVE",
+      "experimentProfiles": [
+        "experiment-profile-material-rd-v1"
+      ]
+    },
+    {
+      "id": "config-package-photo-v1",
+      "status": "INACTIVE",
+      "experimentProfiles": [
+        "experiment-profile-photo-v1"
+      ]
+    },
+    {
+      "id": "config-package-photo-v2",
+      "status": "ACTIVE",
+      "experimentProfiles": [
+        "experiment-profile-photo-v1"
+      ]
+    }
+  ],
+  "experimentProfiles": [
+    {
+      "revision_id": "experiment-profile-cmp-v1",
+      "payload": {
+        "id": "experiment-profile-cmp-v1",
+        "code": "CMP_PROCESS_EXPERIMENT",
+        "scope": {
+          "kind": "AREA",
+          "ownerId": "semiconductor-rd"
+        },
+        "status": "ACTIVE",
+        "version": 1,
+        "subjectTypeRevisionIds": [
+          "subject-wafer-r1"
+        ],
+        "departmentAreaProfileVersionIds": [
+          "area-profile-cmp-v1"
+        ],
+        "experimentTypeDefinitionRevisionId": "type-process-v1"
+      }
+    },
+    {
+      "revision_id": "experiment-profile-material-rd-v1",
+      "payload": {
+        "id": "experiment-profile-material-rd-v1",
+        "code": "MATERIAL_EXPERIMENT",
+        "scope": {
+          "kind": "AREA",
+          "ownerId": "material-rd"
+        },
+        "status": "ACTIVE",
+        "version": 1,
+        "subjectTypeRevisionIds": [
+          "subject-specimen-r1"
+        ],
+        "departmentAreaProfileVersionIds": [
+          "area-profile-material-rd-v1"
+        ],
+        "experimentTypeDefinitionRevisionId": "type-material-v1"
+      }
+    },
+    {
+      "revision_id": "experiment-profile-photo-v1",
+      "payload": {
+        "id": "experiment-profile-photo-v1",
+        "code": "PHOTO_PROCESS_EXPERIMENT",
+        "scope": {
+          "kind": "AREA",
+          "ownerId": "semiconductor-rd"
+        },
+        "status": "ACTIVE",
+        "version": 1,
+        "subjectTypeRevisionIds": [
+          "subject-wafer-r1"
+        ],
+        "departmentAreaProfileVersionIds": [
+          "area-profile-photo-v1"
+        ],
+        "experimentTypeDefinitionRevisionId": "type-process-v1"
+      }
+    }
+  ],
+  "humanAcceptance": "NOT RUN"
+}

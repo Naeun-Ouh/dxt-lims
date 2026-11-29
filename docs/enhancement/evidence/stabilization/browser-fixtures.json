@@ -1,0 +1,796 @@
+{
+  "label": "AGENT TEST ONLY",
+  "humanAcceptance": "NOT RUN",
+  "environment": "tmp/enhancement-browser/agent-integration-0LjAYD/environment.json",
+  "existingRuns1And2Unchanged": true,
+  "routes": [
+    {
+      "domain": "wafer",
+      "scenario": "large-grid-60x25",
+      "runId": "run-779e1158-97bf-4c09-8617-e5bd317f9bae-3",
+      "runNumber": 3,
+      "path": "/series/agent-integration-wafer/runs/3/engineering-grid?view=plan",
+      "operationCount": 60,
+      "subjectCount": 25,
+      "groupCount": 240,
+      "firstOperation": {
+        "id": "agent-stabilization-large-grid-60x25-operation-1",
+        "label": "Exposure",
+        "operationDefinitionId": "operation-photo-exposure-v1",
+        "role": "PROCESS",
+        "measurementPoint": null,
+        "context": {
+          "areaLabel": "PHOTO",
+          "moduleLabel": "module-exposure-r1",
+          "equipmentLabel": "equipment-exp-01-r1",
+          "moduleReferenceId": "module-exposure-r1",
+          "equipmentReferenceId": "equipment-exp-01-r1",
+          "areaDefinitionRevisionId": "area-photo-v1"
+        }
+      },
+      "firstDesign": {
+        "mode": "GROUPED",
+        "groups": [
+          {
+            "id": "agent-stabilization-large-grid-60x25-operation-1-base",
+            "kind": "BASE",
+            "name": "Base"
+          },
+          {
+            "id": "agent-stabilization-large-grid-60x25-operation-1-split-1",
+            "kind": "SPLIT",
+            "name": "Split"
+          },
+          {
+            "id": "agent-stabilization-large-grid-60x25-operation-1-split-2",
+            "kind": "SPLIT",
+            "name": "Split"
+          },
+          {
+            "id": "agent-stabilization-large-grid-60x25-operation-1-split-3",
+            "kind": "SPLIT",
+            "name": "Split"
+          }
+        ],
+        "allocations": {
+          "AGENT-W01": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-base"
+          },
+          "AGENT-W02": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-split-1"
+          },
+          "AGENT-W03": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-split-2"
+          },
+          "AGENT-W04": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-split-3"
+          },
+          "AGENT-W05": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-base"
+          },
+          "AGENT-W06": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-split-1"
+          },
+          "AGENT-W07": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-split-2"
+          },
+          "AGENT-W08": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-split-3"
+          },
+          "AGENT-W09": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-base"
+          },
+          "AGENT-W10": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-split-1"
+          },
+          "AGENT-W11": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-split-2"
+          },
+          "AGENT-W12": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-split-3"
+          },
+          "AGENT-W13": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-base"
+          },
+          "AGENT-W14": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-split-1"
+          },
+          "AGENT-W15": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-split-2"
+          },
+          "AGENT-W16": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-split-3"
+          },
+          "AGENT-W17": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-base"
+          },
+          "AGENT-W18": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-split-1"
+          },
+          "AGENT-W19": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-split-2"
+          },
+          "AGENT-W20": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-split-3"
+          },
+          "AGENT-W21": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-base"
+          },
+          "AGENT-W22": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-split-1"
+          },
+          "AGENT-W23": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-large-grid-60x25-operation-1-split-2"
+          },
+          "AGENT-W24": {
+            "state": "SKIP"
+          },
+          "AGENT-W25": {
+            "state": "UNASSIGNED"
+          }
+        }
+      },
+      "firstAssignments": [
+        {
+          "id": "run-779e1158-97bf-4c09-8617-e5bd317f9bae-3-assignment-1",
+          "kind": "RECIPE",
+          "label": "Recipe",
+          "value": "EXP-R01",
+          "referenceId": "recipe-exp-r01-r1",
+          "processStepId": "agent-stabilization-large-grid-60x25-operation-1",
+          "subjectId": null,
+          "positionId": null,
+          "intentRole": "FIXED",
+          "provenance": "AD_HOC",
+          "groupId": null,
+          "applicabilityId": "photo-recipe-r1-package-v2"
+        },
+        {
+          "id": "run-779e1158-97bf-4c09-8617-e5bd317f9bae-3-assignment-2",
+          "kind": "CONDITION",
+          "label": "Focus",
+          "value": "0",
+          "referenceId": "condition-focus-v1",
+          "processStepId": "agent-stabilization-large-grid-60x25-operation-1",
+          "subjectId": null,
+          "positionId": null,
+          "intentRole": "FIXED",
+          "provenance": "AD_HOC",
+          "groupId": null,
+          "applicabilityId": "photo-focus-r1-package-v2"
+        },
+        {
+          "id": "run-779e1158-97bf-4c09-8617-e5bd317f9bae-3-assignment-3",
+          "kind": "RESOURCE",
+          "label": "Reticle",
+          "value": "RET-01",
+          "referenceId": "resource-reticle-01-v1",
+          "processStepId": "agent-stabilization-large-grid-60x25-operation-1",
+          "subjectId": null,
+          "positionId": null,
+          "intentRole": "FIXED",
+          "provenance": "AD_HOC",
+          "groupId": null,
+          "applicabilityId": "photo-reticle-r1-package-v2"
+        },
+        {
+          "id": "run-779e1158-97bf-4c09-8617-e5bd317f9bae-3-assignment-4",
+          "kind": "MATERIAL",
+          "label": "Material",
+          "value": "D035 Rev.2",
+          "referenceId": "sample-D035-r2",
+          "processStepId": "agent-stabilization-large-grid-60x25-operation-1",
+          "subjectId": null,
+          "positionId": null,
+          "intentRole": "FIXED",
+          "provenance": "AD_HOC",
+          "groupId": null,
+          "applicabilityId": "photo-material-r1-package-v2",
+          "sampleRevisionId": null
+        },
+        {
+          "id": "run-779e1158-97bf-4c09-8617-e5bd317f9bae-3-assignment-5",
+          "kind": "CONDITION",
+          "label": "Energy",
+          "value": "40",
+          "referenceId": "condition-energy-v1",
+          "processStepId": "agent-stabilization-large-grid-60x25-operation-1",
+          "subjectId": null,
+          "positionId": null,
+          "intentRole": "FIXED",
+          "provenance": "AD_HOC",
+          "groupId": null,
+          "applicabilityId": "photo-energy-r2"
+        },
+        {
+          "id": "run-779e1158-97bf-4c09-8617-e5bd317f9bae-3-assignment-6",
+          "kind": "CONDITION",
+          "label": "Focus",
+          "value": "0",
+          "referenceId": "condition-focus-v1",
+          "processStepId": "agent-stabilization-large-grid-60x25-operation-1",
+          "subjectId": null,
+          "positionId": null,
+          "intentRole": "VARIED",
+          "provenance": "AD_HOC",
+          "groupId": "agent-stabilization-large-grid-60x25-operation-1-split-1",
+          "applicabilityId": "photo-focus-r1-package-v2"
+        },
+        {
+          "id": "run-779e1158-97bf-4c09-8617-e5bd317f9bae-3-assignment-7",
+          "kind": "CONDITION",
+          "label": "Focus",
+          "value": "5",
+          "referenceId": "condition-focus-v1",
+          "processStepId": "agent-stabilization-large-grid-60x25-operation-1",
+          "subjectId": "AGENT-W02",
+          "positionId": null,
+          "intentRole": "FIXED",
+          "provenance": "AD_HOC",
+          "groupId": null,
+          "applicabilityId": "photo-focus-r1-package-v2"
+        }
+      ],
+      "readbackHash": "ce2b6f86d017a33dc2364827947ba27f6cd5776f22b25a119524a394fe02d870",
+      "nextActions": [
+        {
+          "id": "agent-integration-wafer-next-action-analysis",
+          "code": "ADDITIONAL_ANALYSIS"
+        },
+        {
+          "id": "agent-integration-wafer-next-action-complete",
+          "code": "EXPERIMENT_COMPLETE"
+        },
+        {
+          "id": "agent-integration-wafer-next-action-design-next",
+          "code": "DESIGN_NEXT_EXPERIMENT"
+        },
+        {
+          "id": "agent-integration-wafer-next-action-hold",
+          "code": "HOLD"
+        },
+        {
+          "id": "agent-integration-wafer-next-action-measure",
+          "code": "ADDITIONAL_MEASUREMENT"
+        },
+        {
+          "id": "agent-integration-wafer-next-action-other",
+          "code": "OTHER"
+        },
+        {
+          "id": "agent-integration-wafer-next-action-retry",
+          "code": "RETRY_CHANGED_CONDITIONS"
+        }
+      ],
+      "warnings": {
+        "status": "READY",
+        "missing": [],
+        "warnings": [
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W25"
+        ]
+      }
+    },
+    {
+      "domain": "wafer",
+      "scenario": "source-groups",
+      "runId": "run-779e1158-97bf-4c09-8617-e5bd317f9bae-4",
+      "runNumber": 4,
+      "path": "/series/agent-integration-wafer/runs/4/engineering-grid?view=plan",
+      "operationCount": 2,
+      "subjectCount": 8,
+      "groupCount": 8,
+      "firstOperation": {
+        "id": "agent-stabilization-source-groups-operation-1",
+        "label": "Exposure",
+        "operationDefinitionId": "operation-photo-exposure-v1",
+        "role": "PROCESS",
+        "measurementPoint": null,
+        "context": {
+          "areaLabel": "PHOTO",
+          "moduleLabel": "module-exposure-r1",
+          "equipmentLabel": "equipment-exp-01-r1",
+          "moduleReferenceId": "module-exposure-r1",
+          "equipmentReferenceId": "equipment-exp-01-r1",
+          "areaDefinitionRevisionId": "area-photo-v1"
+        }
+      },
+      "firstDesign": {
+        "mode": "GROUPED",
+        "groups": [
+          {
+            "id": "agent-stabilization-source-groups-operation-1-base",
+            "kind": "BASE",
+            "name": "Base"
+          },
+          {
+            "id": "agent-stabilization-source-groups-operation-1-split-1",
+            "kind": "SPLIT",
+            "name": "Split"
+          },
+          {
+            "id": "agent-stabilization-source-groups-operation-1-split-2",
+            "kind": "SPLIT",
+            "name": "Split"
+          },
+          {
+            "id": "agent-stabilization-source-groups-operation-1-split-3",
+            "kind": "SPLIT",
+            "name": "Split"
+          }
+        ],
+        "allocations": {
+          "AGENT-W01": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-source-groups-operation-1-base"
+          },
+          "AGENT-W02": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-source-groups-operation-1-split-1"
+          },
+          "AGENT-W03": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-source-groups-operation-1-split-2"
+          },
+          "AGENT-W04": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-source-groups-operation-1-split-3"
+          },
+          "AGENT-W05": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-source-groups-operation-1-base"
+          },
+          "AGENT-W06": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-source-groups-operation-1-split-1"
+          },
+          "AGENT-W07": {
+            "state": "SKIP"
+          },
+          "AGENT-W08": {
+            "state": "UNASSIGNED"
+          }
+        }
+      },
+      "firstAssignments": [
+        {
+          "id": "run-779e1158-97bf-4c09-8617-e5bd317f9bae-4-assignment-1",
+          "kind": "RECIPE",
+          "label": "Recipe",
+          "value": "EXP-R01",
+          "referenceId": "recipe-exp-r01-r1",
+          "processStepId": "agent-stabilization-source-groups-operation-1",
+          "subjectId": null,
+          "positionId": null,
+          "intentRole": "FIXED",
+          "provenance": "AD_HOC",
+          "groupId": null,
+          "applicabilityId": "photo-recipe-r1-package-v2"
+        },
+        {
+          "id": "run-779e1158-97bf-4c09-8617-e5bd317f9bae-4-assignment-2",
+          "kind": "CONDITION",
+          "label": "Focus",
+          "value": "0",
+          "referenceId": "condition-focus-v1",
+          "processStepId": "agent-stabilization-source-groups-operation-1",
+          "subjectId": null,
+          "positionId": null,
+          "intentRole": "FIXED",
+          "provenance": "AD_HOC",
+          "groupId": null,
+          "applicabilityId": "photo-focus-r1-package-v2"
+        },
+        {
+          "id": "run-779e1158-97bf-4c09-8617-e5bd317f9bae-4-assignment-3",
+          "kind": "RESOURCE",
+          "label": "Reticle",
+          "value": "RET-01",
+          "referenceId": "resource-reticle-01-v1",
+          "processStepId": "agent-stabilization-source-groups-operation-1",
+          "subjectId": null,
+          "positionId": null,
+          "intentRole": "FIXED",
+          "provenance": "AD_HOC",
+          "groupId": null,
+          "applicabilityId": "photo-reticle-r1-package-v2"
+        },
+        {
+          "id": "run-779e1158-97bf-4c09-8617-e5bd317f9bae-4-assignment-4",
+          "kind": "MATERIAL",
+          "label": "Material",
+          "value": "D035 Rev.2",
+          "referenceId": "sample-D035-r2",
+          "processStepId": "agent-stabilization-source-groups-operation-1",
+          "subjectId": null,
+          "positionId": null,
+          "intentRole": "FIXED",
+          "provenance": "AD_HOC",
+          "groupId": null,
+          "applicabilityId": "photo-material-r1-package-v2",
+          "sampleRevisionId": null
+        },
+        {
+          "id": "run-779e1158-97bf-4c09-8617-e5bd317f9bae-4-assignment-5",
+          "kind": "CONDITION",
+          "label": "Energy",
+          "value": "40",
+          "referenceId": "condition-energy-v1",
+          "processStepId": "agent-stabilization-source-groups-operation-1",
+          "subjectId": null,
+          "positionId": null,
+          "intentRole": "FIXED",
+          "provenance": "AD_HOC",
+          "groupId": null,
+          "applicabilityId": "photo-energy-r2"
+        },
+        {
+          "id": "run-779e1158-97bf-4c09-8617-e5bd317f9bae-4-assignment-6",
+          "kind": "CONDITION",
+          "label": "Focus",
+          "value": "0",
+          "referenceId": "condition-focus-v1",
+          "processStepId": "agent-stabilization-source-groups-operation-1",
+          "subjectId": null,
+          "positionId": null,
+          "intentRole": "VARIED",
+          "provenance": "AD_HOC",
+          "groupId": "agent-stabilization-source-groups-operation-1-split-1",
+          "applicabilityId": "photo-focus-r1-package-v2"
+        },
+        {
+          "id": "run-779e1158-97bf-4c09-8617-e5bd317f9bae-4-assignment-7",
+          "kind": "CONDITION",
+          "label": "Focus",
+          "value": "5",
+          "referenceId": "condition-focus-v1",
+          "processStepId": "agent-stabilization-source-groups-operation-1",
+          "subjectId": "AGENT-W02",
+          "positionId": null,
+          "intentRole": "FIXED",
+          "provenance": "AD_HOC",
+          "groupId": null,
+          "applicabilityId": "photo-focus-r1-package-v2"
+        }
+      ],
+      "recipeSourceBindings": [
+        {
+          "id": "9573adef-447e-4a73-a5bf-eb656de9f128",
+          "operationId": "agent-stabilization-source-groups-operation-1",
+          "groupId": null,
+          "subjectId": null,
+          "recipeRevisionId": "recipe-exp-r01-r1",
+          "parameterRevisionId": "condition-material-v1",
+          "state": "SELECTED",
+          "sampleRevisionId": "agent-stabilization-source-r1"
+        },
+        {
+          "id": "d5d849cb-6a28-4a45-aa70-ed591f2fda66",
+          "operationId": "agent-stabilization-source-groups-operation-1",
+          "groupId": null,
+          "subjectId": "AGENT-W02",
+          "recipeRevisionId": "recipe-exp-r01-r1",
+          "parameterRevisionId": "condition-material-v1",
+          "state": "CLEAR",
+          "sampleRevisionId": null
+        },
+        {
+          "id": "fbfa26a8-4a97-425f-bc10-0eb8a127b97e",
+          "operationId": "agent-stabilization-source-groups-operation-1",
+          "groupId": "agent-stabilization-source-groups-operation-1-split-1",
+          "subjectId": null,
+          "recipeRevisionId": "recipe-exp-r01-r1",
+          "parameterRevisionId": "condition-material-v1",
+          "state": "SELECTED",
+          "sampleRevisionId": "agent-stabilization-source-r1"
+        }
+      ],
+      "readbackHash": "842aaa2e0663c75328371bb37cecab68c649bc1bca2c0d6eee4651eb4e713889",
+      "nextActions": [
+        {
+          "id": "agent-integration-wafer-next-action-analysis",
+          "code": "ADDITIONAL_ANALYSIS"
+        },
+        {
+          "id": "agent-integration-wafer-next-action-complete",
+          "code": "EXPERIMENT_COMPLETE"
+        },
+        {
+          "id": "agent-integration-wafer-next-action-design-next",
+          "code": "DESIGN_NEXT_EXPERIMENT"
+        },
+        {
+          "id": "agent-integration-wafer-next-action-hold",
+          "code": "HOLD"
+        },
+        {
+          "id": "agent-integration-wafer-next-action-measure",
+          "code": "ADDITIONAL_MEASUREMENT"
+        },
+        {
+          "id": "agent-integration-wafer-next-action-other",
+          "code": "OTHER"
+        },
+        {
+          "id": "agent-integration-wafer-next-action-retry",
+          "code": "RETRY_CHANGED_CONDITIONS"
+        }
+      ],
+      "warnings": {
+        "status": "READY",
+        "missing": [],
+        "warnings": [
+          "Unassigned Subject: {0}.|Exposure · AGENT-W08",
+          "Unassigned Subject: {0}.|Exposure · AGENT-W08"
+        ]
+      }
+    },
+    {
+      "domain": "specimen",
+      "scenario": "groups",
+      "runId": "run-c8bb0804-0846-4e9d-8f63-a680e1bd14df-3",
+      "runNumber": 3,
+      "path": "/series/agent-integration-specimen/runs/3/engineering-grid?view=plan",
+      "operationCount": 2,
+      "subjectCount": 8,
+      "groupCount": 8,
+      "firstOperation": {
+        "id": "agent-stabilization-groups-operation-1",
+        "label": "Coat",
+        "operationDefinitionId": "operation-material-coat-v1",
+        "role": "PROCESS",
+        "measurementPoint": null,
+        "context": {
+          "areaLabel": "Material R&D",
+          "moduleLabel": "",
+          "equipmentLabel": "equipment-material-manual-r1",
+          "moduleReferenceId": null,
+          "equipmentReferenceId": "equipment-material-manual-r1",
+          "areaDefinitionRevisionId": "area-material-rd-v1"
+        }
+      },
+      "firstDesign": {
+        "mode": "GROUPED",
+        "groups": [
+          {
+            "id": "agent-stabilization-groups-operation-1-base",
+            "kind": "BASE",
+            "name": "Base"
+          },
+          {
+            "id": "agent-stabilization-groups-operation-1-split-1",
+            "kind": "SPLIT",
+            "name": "Split"
+          },
+          {
+            "id": "agent-stabilization-groups-operation-1-split-2",
+            "kind": "SPLIT",
+            "name": "Split"
+          },
+          {
+            "id": "agent-stabilization-groups-operation-1-split-3",
+            "kind": "SPLIT",
+            "name": "Split"
+          }
+        ],
+        "allocations": {
+          "AGENT-SP01": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-groups-operation-1-base"
+          },
+          "AGENT-SP02": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-groups-operation-1-split-1"
+          },
+          "AGENT-SP03": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-groups-operation-1-split-2"
+          },
+          "AGENT-SP04": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-groups-operation-1-split-3"
+          },
+          "AGENT-SP05": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-groups-operation-1-base"
+          },
+          "AGENT-SP06": {
+            "state": "ASSIGNED",
+            "groupId": "agent-stabilization-groups-operation-1-split-1"
+          },
+          "AGENT-SP07": {
+            "state": "SKIP"
+          },
+          "AGENT-SP08": {
+            "state": "UNASSIGNED"
+          }
+        }
+      },
+      "firstAssignments": [
+        {
+          "id": "run-c8bb0804-0846-4e9d-8f63-a680e1bd14df-3-assignment-1",
+          "kind": "CONDITION",
+          "label": "Coating Thickness",
+          "value": "20",
+          "referenceId": "condition-coating-thickness-v1",
+          "processStepId": "agent-stabilization-groups-operation-1",
+          "subjectId": null,
+          "positionId": null,
+          "intentRole": "FIXED",
+          "provenance": "AD_HOC",
+          "groupId": null,
+          "applicabilityId": "material-coating-thickness-r1"
+        },
+        {
+          "id": "run-c8bb0804-0846-4e9d-8f63-a680e1bd14df-3-assignment-2",
+          "kind": "CONDITION",
+          "label": "Coating Thickness",
+          "value": "0",
+          "referenceId": "condition-coating-thickness-v1",
+          "processStepId": "agent-stabilization-groups-operation-1",
+          "subjectId": null,
+          "positionId": null,
+          "intentRole": "VARIED",
+          "provenance": "AD_HOC",
+          "groupId": "agent-stabilization-groups-operation-1-split-1",
+          "applicabilityId": "material-coating-thickness-r1"
+        },
+        {
+          "id": "run-c8bb0804-0846-4e9d-8f63-a680e1bd14df-3-assignment-3",
+          "kind": "CONDITION",
+          "label": "Coating Thickness",
+          "value": "5",
+          "referenceId": "condition-coating-thickness-v1",
+          "processStepId": "agent-stabilization-groups-operation-1",
+          "subjectId": "AGENT-SP02",
+          "positionId": null,
+          "intentRole": "FIXED",
+          "provenance": "AD_HOC",
+          "groupId": null,
+          "applicabilityId": "material-coating-thickness-r1"
+        }
+      ],
+      "readbackHash": "f87b61b1b2b88d330179162efd4d2268da6816e56b0d376dd902f71de212ba65",
+      "nextActions": [
+        {
+          "id": "agent-integration-specimen-next-action-analysis",
+          "code": "ADDITIONAL_ANALYSIS"
+        },
+        {
+          "id": "agent-integration-specimen-next-action-complete",
+          "code": "EXPERIMENT_COMPLETE"
+        },
+        {
+          "id": "agent-integration-specimen-next-action-design-next",
+          "code": "DESIGN_NEXT_EXPERIMENT"
+        },
+        {
+          "id": "agent-integration-specimen-next-action-hold",
+          "code": "HOLD"
+        },
+        {
+          "id": "agent-integration-specimen-next-action-measure",
+          "code": "ADDITIONAL_MEASUREMENT"
+        },
+        {
+          "id": "agent-integration-specimen-next-action-other",
+          "code": "OTHER"
+        },
+        {
+          "id": "agent-integration-specimen-next-action-retry",
+          "code": "RETRY_CHANGED_CONDITIONS"
+        }
+      ],
+      "warnings": {
+        "status": "READY",
+        "missing": [],
+        "warnings": [
+          "Unassigned Subject: {0}.|Coat · AGENT-SP08",
+          "Unassigned Subject: {0}.|Coat · AGENT-SP08"
+        ]
+      }
+    }
+  ],
+  "sampleId": "agent-stabilization-source",
+  "revisionId": "agent-stabilization-source-r1",
+  "usage": [
+    {
+      "study": "AGENT TEST ONLY · wafer · Pilot v1",
+      "slug": "agent-integration-wafer",
+      "run": 4,
+      "revision": 1,
+      "assignment": "Material",
+      "state": "CURRENT"
+    },
+    {
+      "study": "AGENT TEST ONLY · wafer · Pilot v1",
+      "slug": "agent-integration-wafer",
+      "run": 4,
+      "revision": 1,
+      "assignment": "Material",
+      "state": "CURRENT"
+    }
+  ],
+  "recordedAt": "2026-11-29T09:49:50.215Z"
+}

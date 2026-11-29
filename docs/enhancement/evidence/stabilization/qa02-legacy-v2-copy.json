@@ -1,0 +1,32 @@
+{
+  "label": "AGENT TEST ONLY",
+  "humanAcceptance": "NOT RUN",
+  "databasePort": 55438,
+  "sourceRunId": "run-6c98ce15-21a3-4600-8e9d-5239760f4941-1",
+  "sourceRun": 1,
+  "createdRunId": "run-6c98ce15-21a3-4600-8e9d-5239760f4941-5",
+  "createdRun": 5,
+  "conditionResolution": "GROUPS_V2",
+  "sourceRuns1To4Unchanged": true,
+  "operationDesign": {},
+  "subjectOperationIds": {
+    "AGENT-SP01": [
+      "run-6c98ce15-21a3-4600-8e9d-5239760f4941-1-step-1"
+    ],
+    "AGENT-SP02": []
+  },
+  "subjects": [
+    {
+      "id": "AGENT-SP01",
+      "type": "SPECIMEN",
+      "displayLabel": "AGENT-SP01"
+    },
+    {
+      "id": "AGENT-SP02",
+      "type": "SPECIMEN",
+      "displayLabel": "AGENT-SP02"
+    }
+  ],
+  "route": "http://127.0.0.1:55696/runs/new?series=agent-integration-specimen&from=previous-run",
+  "recordedAt": "2026-11-29T11:10:07.369Z"
+}

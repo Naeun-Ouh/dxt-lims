@@ -337,56 +337,82 @@
 }
 /* Frozen reference block; compact mode frees space for more Subject columns. */
 @media (min-width: 1100px) {
-  .draft-matrix :is(th, td):nth-child(1) {
+  .draft-matrix:not(.draft-group-matrix) :is(th, td):nth-child(1) {
     position: sticky;
     left: 0;
     z-index: 2;
     background: var(--dxt-header);
   }
-  .draft-matrix :is(th, td):nth-child(2) {
+  .draft-matrix:not(.draft-group-matrix) :is(th, td):nth-child(2) {
     position: sticky;
     left: 44px;
     z-index: 2;
     background: var(--dxt-header);
   }
-  .draft-matrix .matrix-operation td:nth-child(3),
-  .draft-matrix thead th:nth-child(3) {
+  .draft-matrix:not(.draft-group-matrix) .matrix-operation td:nth-child(3),
+  .draft-matrix:not(.draft-group-matrix) thead th:nth-child(3) {
     position: sticky;
     left: 210px;
     z-index: 2;
     background: var(--dxt-header);
   }
-  .draft-matrix.with-attributes .matrix-operation td:nth-child(4),
-  .draft-matrix.with-attributes thead th:nth-child(4) {
+  .draft-matrix.with-attributes:not(.draft-group-matrix) .matrix-operation td:nth-child(4),
+  .draft-matrix.with-attributes:not(.draft-group-matrix) thead th:nth-child(4) {
     position: sticky;
     left: 300px;
     z-index: 2;
     background: var(--dxt-header);
   }
-  .draft-matrix.with-attributes .matrix-operation td:nth-child(5),
-  .draft-matrix.with-attributes thead th:nth-child(5) {
+  .draft-matrix.with-attributes:not(.draft-group-matrix) .matrix-operation td:nth-child(5),
+  .draft-matrix.with-attributes:not(.draft-group-matrix) thead th:nth-child(5) {
     position: sticky;
     left: 380px;
     z-index: 2;
     background: var(--dxt-header);
   }
-  .draft-matrix.with-attributes .matrix-operation td:nth-child(6),
-  .draft-matrix.with-attributes thead th:nth-child(6) {
+  .draft-matrix.with-attributes:not(.draft-group-matrix) .matrix-operation td:nth-child(6),
+  .draft-matrix.with-attributes:not(.draft-group-matrix) thead th:nth-child(6) {
     position: sticky;
     left: 470px;
     z-index: 2;
     background: var(--dxt-header);
   }
-  .draft-matrix.with-attributes .matrix-operation td:nth-child(7),
-  .draft-matrix.with-attributes thead th:nth-child(7) {
+  .draft-matrix.with-attributes:not(.draft-group-matrix) .matrix-operation td:nth-child(7),
+  .draft-matrix.with-attributes:not(.draft-group-matrix) thead th:nth-child(7) {
     position: sticky;
     left: 550px;
     z-index: 2;
     background: var(--dxt-header);
   }
-  .draft-matrix thead th:nth-child(-n + 3),
-  .draft-matrix.with-attributes thead th:nth-child(-n + 7) {
+  .draft-matrix:not(.draft-group-matrix) thead th:nth-child(-n + 3),
+  .draft-matrix.with-attributes:not(.draft-group-matrix) thead th:nth-child(-n + 7) {
     z-index: 4;
+  }
+}
+
+/* Group drafts add a focus column. Freeze only their own reference cells;
+   nested allocation/condition tables and the expansion cell must scroll normally. */
+@media (min-width: 1100px) {
+  .draft-group-matrix > thead > tr > th:nth-child(-n + 8),
+  .draft-group-matrix > tbody > .matrix-operation > :is(th, td):nth-child(-n + 8) {
+    position: sticky;
+    z-index: 2;
+    background: var(--dxt-header);
+  }
+  .draft-group-matrix > thead > tr > th:nth-child(-n + 8) {
+    z-index: 4;
+  }
+  .draft-group-matrix > :is(thead, tbody) > tr > :is(th, td):nth-child(1) { --group-column-left: 0px; }
+  .draft-group-matrix > :is(thead, tbody) > tr > :is(th, td):nth-child(2) { --group-column-left: 44px; }
+  .draft-group-matrix > :is(thead, tbody) > tr > :is(th, td):nth-child(3) { --group-column-left: 88px; }
+  .draft-group-matrix > :is(thead, tbody) > tr > :is(th, td):nth-child(4) { --group-column-left: 254px; }
+  .draft-group-matrix > :is(thead, tbody) > tr > :is(th, td):nth-child(5) { --group-column-left: 344px; }
+  .draft-group-matrix > :is(thead, tbody) > tr > :is(th, td):nth-child(6) { --group-column-left: 424px; }
+  .draft-group-matrix > :is(thead, tbody) > tr > :is(th, td):nth-child(7) { --group-column-left: 514px; }
+  .draft-group-matrix > :is(thead, tbody) > tr > :is(th, td):nth-child(8) { --group-column-left: 594px; }
+  .draft-group-matrix > thead > tr > th:nth-child(-n + 8),
+  .draft-group-matrix > tbody > .matrix-operation > :is(th, td):nth-child(-n + 8) {
+    left: var(--group-column-left);
   }
 }
 
@@ -396,6 +422,13 @@
   flex-wrap: wrap;
   gap: var(--dxt-space-2);
   padding-block: var(--dxt-space-2);
+}
+/* Allocation actions must stay inside their Subject cell in both locales. */
+.operation-group-editor td .entry-button.dxt-action-text {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  height: auto;
 }
 .material-usage-grid {
   min-width: 880px;

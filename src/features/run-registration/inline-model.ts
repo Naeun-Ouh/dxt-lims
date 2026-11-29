@@ -27,13 +27,14 @@ export function matrixVariables(
 export function subjectValues(
   model: ExperimentWorkspaceModel,
   item: SetupAssignment,
+  resolveSubject: (subjectId: string) => Record<string, SetupAssignment> = (subjectId) => effectiveAssignments(model.snapshot, subjectId),
 ): Record<string, string> {
   return Object.fromEntries(
     model.subjects.map((w) => [
       w.id,
-      effectiveAssignments(model.snapshot, w.id)[
+      resolveSubject(w.id)[
         `${item.processStepId}:${item.kind}:${item.label}`
-      ]?.value ?? item.value,
+      ]?.value ?? (model.snapshot.conditionResolution==='GROUPS_V2'?'':item.value),
     ]),
   );
 }

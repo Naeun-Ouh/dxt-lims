@@ -9946,8 +9946,10 @@ footer {
 .grid-measurement-row td:nth-child(4) {
   color: #426b84;
 }
-.grid-spacer td {
-  height: auto !important;
+.workspace-plan-final .grid-plan-table > tbody > .grid-spacer > td,
+.engineering-grid-table > tbody > .grid-spacer > td {
+  /* React supplies the virtual row height inline; never override it. */
+  display: table-cell !important;
   padding: 0 !important;
   border: 0 !important;
   background: #fff !important;

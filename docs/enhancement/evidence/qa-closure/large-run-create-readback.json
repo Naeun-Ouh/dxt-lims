@@ -1,0 +1,13 @@
+{
+  "label": "AGENT TEST ONLY",
+  "humanAcceptance": "NOT RUN",
+  "run": 5,
+  "runId": "run-dd0ce15c-3372-43d5-8ca3-a34bf9ab3cde-5",
+  "sourceRunId": "run-dd0ce15c-3372-43d5-8ca3-a34bf9ab3cde-3",
+  "originalRuns3And4Unchanged": true,
+  "operationCount": 1200,
+  "subjectCount": 25,
+  "draftRoute": "/runs/new?series=agent-integration-wafer&from=previous-run",
+  "planRoute": "/series/agent-integration-wafer/runs/5/engineering-grid?view=plan",
+  "recordedAt": "2026-11-29T12:16:53.078Z"
+}

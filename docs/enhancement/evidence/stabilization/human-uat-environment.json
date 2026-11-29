@@ -1,0 +1,283 @@
+{
+  "humanAcceptance": "NOT RUN",
+  "environment": "tmp/enhancement-browser/human-uat-integration-Mt9oAi",
+  "servers": [
+    {
+      "principal": "human-uat-pilot-writer",
+      "port": 55076,
+      "pid": 29431,
+      "baseUrl": "http://127.0.0.1:55076"
+    },
+    {
+      "principal": "human-uat-pilot-viewer",
+      "port": 55079,
+      "pid": 29433,
+      "baseUrl": "http://127.0.0.1:55079"
+    },
+    {
+      "principal": "human-uat-pilot-denied",
+      "port": 55080,
+      "pid": 29443,
+      "baseUrl": "http://127.0.0.1:55080"
+    }
+  ],
+  "source": {
+    "sourceHead": "f97d9807459f54a2c0e9438f69ca5d1990c807d8",
+    "uncommittedPatchSha256": "12d517622904542295685751b949f53913e5d5fec806551507758870f76c5749",
+    "trackedAppSourceSha256": "6211459e45059f2549b46e06d27dfba1c9677e88657d973eba856e6456cf054b",
+    "recordedAt": "2026-11-29T10:02:35.688282+00:00",
+    "humanAcceptance": "NOT RUN",
+    "note": "Running app/src content matches verifiedProductCommit; later reporting commits are documentation only.",
+    "verifiedProductCommit": "81a3a2118f4943b9e3e0f42d71288ed84235be41"
+  },
+  "sourcePrerequisite": {
+    "label": "HUMAN UAT FACILITATOR PREREQUISITE ONLY",
+    "humanAcceptance": "NOT RUN",
+    "before": {
+      "runs": 0,
+      "samples": 0
+    },
+    "after": {
+      "runs": 0,
+      "samples": 0
+    },
+    "grant": {
+      "id": "human-uat-facilitator-source-definition",
+      "principal": "human-uat-pilot-writer",
+      "action": "AUTHOR_DEFINITION",
+      "scope": "AREA semiconductor-rd",
+      "environmentOnly": true
+    },
+    "catalog": [
+      {
+        "packageVersionId": "agent-integration-wafer-package",
+        "recipeRevisionId": "recipe-exp-r01-r1",
+        "parameterRevisionId": "condition-material-v1",
+        "label": "Material"
+      }
+    ],
+    "recordedAt": "2026-11-29T10:03:11.168Z"
+  },
+  "readOnlyVerification": {
+    "kind": "AGENT READ-ONLY ROUTE / SOURCE VERIFICATION",
+    "humanAcceptance": "NOT RUN",
+    "environment": "tmp/enhancement-browser/human-uat-integration-Mt9oAi",
+    "recordedAt": "2026-11-29T10:04:19.228Z",
+    "sourceFingerprint": "6211459e45059f2549b46e06d27dfba1c9677e88657d973eba856e6456cf054b",
+    "allThreeAppCopiesMatch": true,
+    "counts": {
+      "runs": 0,
+      "samples": 0,
+      "execution_events": 0,
+      "judgments": 0
+    },
+    "results": [
+      {
+        "principal": "human-uat-pilot-writer",
+        "path": "/",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-writer",
+        "path": "/studies",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-writer",
+        "path": "/series/human-uat-pilot-specimen",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-writer",
+        "path": "/series/human-uat-pilot-wafer",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-writer",
+        "path": "/runs/new?series=human-uat-pilot-specimen&from=blank",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-writer",
+        "path": "/runs/new?series=human-uat-pilot-wafer&from=blank",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-writer",
+        "path": "/samples",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-writer",
+        "path": "/reference",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-writer",
+        "operation": "study.identity",
+        "status": 200,
+        "body": {
+          "id": "741c1c4d-965e-471f-84c1-fdd5e08c0716",
+          "seriesId": "study-741c1c4d-965e-471f-84c1-fdd5e08c0716",
+          "slug": "human-uat-pilot-wafer",
+          "name": "HUMAN UAT ONLY \u00b7 wafer \u00b7 Pilot v1",
+          "intent": "Clean Human UAT; no acceptance recorded. Researcher authors all Run/Sample/evidence data.",
+          "departmentId": "agent-integration-dept",
+          "responsibleUserId": "human-uat-pilot-writer",
+          "visibility": "RESPONSIBLE_DEPARTMENT",
+          "experimentType": "PROCESS_EXPERIMENT",
+          "area": "PHOTO",
+          "setupRevision": 1,
+          "packageVersionId": "agent-integration-wafer-package",
+          "experimentTypeProfileVersionId": "experiment-profile-photo-v1",
+          "subjectTypeRevisionId": "subject-wafer-r1",
+          "areaDefinitionRevisionId": "area-photo-v1"
+        }
+      },
+      {
+        "principal": "human-uat-pilot-writer",
+        "operation": "study.permissions",
+        "status": 200,
+        "body": {
+          "canEditStudy": true,
+          "canEditStudySetup": true,
+          "canCreateRun": true,
+          "canEditPlan": true,
+          "canManageAccess": false
+        }
+      },
+      {
+        "principal": "human-uat-pilot-viewer",
+        "path": "/",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-viewer",
+        "path": "/studies",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-viewer",
+        "path": "/series/human-uat-pilot-specimen",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-viewer",
+        "path": "/series/human-uat-pilot-wafer",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-viewer",
+        "path": "/runs/new?series=human-uat-pilot-specimen&from=blank",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-viewer",
+        "path": "/runs/new?series=human-uat-pilot-wafer&from=blank",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-viewer",
+        "path": "/samples",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-viewer",
+        "path": "/reference",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-viewer",
+        "operation": "study.identity",
+        "status": 200,
+        "body": {
+          "id": "741c1c4d-965e-471f-84c1-fdd5e08c0716",
+          "seriesId": "study-741c1c4d-965e-471f-84c1-fdd5e08c0716",
+          "slug": "human-uat-pilot-wafer",
+          "name": "HUMAN UAT ONLY \u00b7 wafer \u00b7 Pilot v1",
+          "intent": "Clean Human UAT; no acceptance recorded. Researcher authors all Run/Sample/evidence data.",
+          "departmentId": "agent-integration-dept",
+          "responsibleUserId": "human-uat-pilot-writer",
+          "visibility": "RESPONSIBLE_DEPARTMENT",
+          "experimentType": "PROCESS_EXPERIMENT",
+          "area": "PHOTO",
+          "setupRevision": 1,
+          "packageVersionId": "agent-integration-wafer-package",
+          "experimentTypeProfileVersionId": "experiment-profile-photo-v1",
+          "subjectTypeRevisionId": "subject-wafer-r1",
+          "areaDefinitionRevisionId": "area-photo-v1"
+        }
+      },
+      {
+        "principal": "human-uat-pilot-viewer",
+        "operation": "study.permissions",
+        "status": 200,
+        "body": {
+          "canEditStudy": false,
+          "canEditStudySetup": false,
+          "canCreateRun": false,
+          "canEditPlan": false,
+          "canManageAccess": false
+        }
+      },
+      {
+        "principal": "human-uat-pilot-denied",
+        "path": "/",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-denied",
+        "path": "/studies",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-denied",
+        "path": "/series/human-uat-pilot-specimen",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-denied",
+        "path": "/series/human-uat-pilot-wafer",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-denied",
+        "path": "/runs/new?series=human-uat-pilot-specimen&from=blank",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-denied",
+        "path": "/runs/new?series=human-uat-pilot-wafer&from=blank",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-denied",
+        "path": "/samples",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-denied",
+        "path": "/reference",
+        "status": 200
+      },
+      {
+        "principal": "human-uat-pilot-denied",
+        "operation": "study.identity",
+        "status": 404,
+        "body": {
+          "error": "Resource unavailable or access denied.",
+          "code": "NOT_FOUND"
+        }
+      },
+      {
+        "principal": "human-uat-pilot-denied",
+        "operation": "study.permissions",
+        "status": 404,
+        "body": {
+          "error": "Resource unavailable or access denied.",
+          "code": "NOT_FOUND"
+        }
+      }
+    ]
+  }
+}
